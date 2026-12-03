@@ -118,7 +118,7 @@ interface GlassBadgeProps {
 export function GlassBadge({ children, color = "#E8187A", className = "" }: GlassBadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.15em] px-3 py-1.5 rounded-full ${className}`}
+      className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.15em] px-3 py-1.5 whitespace-nowrap rounded-full ${className}`}
       style={{
         background: `${color}20`,
         backdropFilter: "blur(12px)",

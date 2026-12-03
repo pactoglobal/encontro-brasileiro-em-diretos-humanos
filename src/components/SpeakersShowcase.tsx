@@ -4,6 +4,7 @@ import { Link } from "../router";
 import { SPEAKERS } from "../data/speakers";
 import { LATEST_EDITION } from "../data/editions";
 import { SectionHeader } from "./ui/SectionHeader";
+import { NoBreakHyphens } from "./ui/NoBreakHyphens";
 import { EditionsTimeline } from "./EditionsTimeline";
 
 const SHOWCASE_SIZE = 12;
@@ -65,7 +66,7 @@ export function SpeakersShowcase() {
                 style={{ borderColor: speaker.accent }}
               />
               <div>
-                <h3 className="text-sm font-bold text-dhe-navy leading-snug font-sans">{speaker.name}</h3>
+                <h3 className="text-sm font-bold text-dhe-navy leading-snug font-sans"><NoBreakHyphens text={speaker.name} /></h3>
                 <p className="text-xs text-dhe-text-muted mt-1 leading-snug">{speaker.org}</p>
               </div>
             </motion.li>
@@ -77,7 +78,10 @@ export function SpeakersShowcase() {
                 className="flex flex-col items-center justify-center w-full h-full min-h-11"
               >
                 <span className="font-display font-black text-3xl leading-none">+{REMAINING}</span>
-                <span className="text-xs font-bold text-white/85 mt-2">palestrantes na página da edição</span>
+                <span className="text-xs font-bold text-white/85 mt-2">palestrantes</span>
+                <span className="mt-1 inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-black uppercase tracking-wider text-dhe-magenta-light">
+                  Ver todos <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                </span>
               </Link>
             </motion.li>
           )}

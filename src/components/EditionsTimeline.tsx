@@ -23,7 +23,7 @@ function StatusPill({ done, label }: { done: boolean; label: string }) {
   const Icon = done ? CheckCircle2 : Hourglass;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] px-3 py-1 rounded-full ${
+      className={`inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] px-3 py-1 whitespace-nowrap rounded-full ${
         done ? "bg-dhe-green/12 text-[#2F6B27]" : "bg-dhe-magenta/10 text-[#B0105C]"
       }`}
     >

@@ -42,10 +42,17 @@ export function EditionHero({ edition }: { edition: Edition }) {
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="inline-flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white mb-7"
+          className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] px-4 py-2 rounded-2xl sm:rounded-full bg-white/10 border border-white/20 text-white mb-7"
         >
-          <CheckCircle2 className="w-4 h-4 text-[#84E079]" aria-hidden="true" />
-          Edição realizada · {edition.date} · {edition.venue.name}
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-[#84E079]" aria-hidden="true" />
+          {/* O separador fica preso ao bloco anterior, nunca no início de uma linha */}
+          <span className="whitespace-nowrap">
+            Edição realizada <span aria-hidden="true" className="text-white/50">·</span>
+          </span>
+          <span className="whitespace-nowrap">
+            {edition.date} <span aria-hidden="true" className="text-white/50">·</span>
+          </span>
+          <span className="whitespace-nowrap">{edition.venue.name}</span>
         </motion.p>
 
         <motion.h1
@@ -83,7 +90,7 @@ export function EditionHero({ edition }: { edition: Edition }) {
               <li key={id}>
                 <Link
                   to={`${edition.path}#${id}`}
-                  className="inline-flex items-center min-h-11 px-5 rounded-full border border-white/25 bg-white/[0.04] text-white text-xs font-bold uppercase tracking-wider hover:bg-white/15 transition-colors"
+                  className="inline-flex items-center min-h-11 px-5 whitespace-nowrap rounded-full border border-white/25 bg-white/[0.04] text-white text-xs font-bold uppercase tracking-wider hover:bg-white/15 transition-colors"
                 >
                   {label}
                 </Link>

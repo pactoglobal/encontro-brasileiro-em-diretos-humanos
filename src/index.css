@@ -184,6 +184,7 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 4px 20px rgba(232, 24, 122, 0.3);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none;
+  white-space: nowrap;
 }
 .dhe-btn-primary:hover {
   transform: translateY(-2px);
@@ -209,6 +210,15 @@ h1, h2, h3, h4, h5, h6 {
   cursor: pointer;
   transition: all 0.25s ease;
   text-decoration: none;
+  white-space: nowrap;
+}
+/* Telas muito estreitas: menos respiro lateral para o rótulo caber em uma linha */
+@media (max-width: 399px) {
+  .dhe-btn-primary,
+  .dhe-btn-outline {
+    padding-inline: 1.25rem;
+    letter-spacing: 0.06em;
+  }
 }
 .dhe-btn-outline:hover {
   background: var(--color-dhe-navy);

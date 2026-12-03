@@ -89,7 +89,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={spring(0.35)}
-            className="flex flex-col sm:flex-row gap-3"
+            className="flex flex-col sm:flex-row sm:flex-wrap gap-3"
           >
             <a href={cta.href} target="_blank" rel="noopener noreferrer" className="dhe-btn-primary min-h-11">
               {cta.label}
@@ -98,7 +98,7 @@ export function Hero() {
             </a>
             <Link
               to={LATEST_EDITION.path}
-              className="inline-flex items-center justify-center gap-2 min-h-11 px-8 py-3.5 rounded-full border border-white/30 bg-white/10 backdrop-blur-md text-white text-xs font-bold uppercase tracking-[0.1em] transition-colors duration-300 hover:bg-white/20 hover:border-white/50"
+              className="inline-flex items-center justify-center gap-2 min-h-11 whitespace-nowrap px-6 sm:px-8 py-3.5 rounded-full border border-white/30 bg-white/10 backdrop-blur-md text-white text-xs font-bold uppercase tracking-[0.1em] transition-colors duration-300 hover:bg-white/20 hover:border-white/50"
             >
               Reviver a {LATEST_EDITION.ordinal}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

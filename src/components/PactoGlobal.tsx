@@ -33,7 +33,7 @@ export function PactoGlobal() {
             href="https://www.pactoglobal.org.br"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 min-h-11 px-7 py-3 rounded-full border border-white/30 text-white text-xs font-bold uppercase tracking-[0.1em] transition-colors hover:bg-white/10"
+            className="mt-8 inline-flex items-center gap-2 min-h-11 px-7 py-3 whitespace-nowrap rounded-full border border-white/30 text-white text-xs font-bold uppercase tracking-[0.1em] transition-colors hover:bg-white/10"
           >
             Conheça o Pacto Global
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

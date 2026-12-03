@@ -321,7 +321,7 @@ export function Dialogues() {
             <div className="rounded-3xl p-8 border border-white/15 bg-gradient-to-br from-white/[0.08] to-white/[0.01] backdrop-blur-xl shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[240px]">
               <div className="absolute top-0 right-0 w-24 h-24 bg-dhe-magenta/10 rounded-full blur-2xl pointer-events-none" />
               <div>
-                <span className="inline-block px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-dhe-magenta/20 text-dhe-magenta border border-dhe-magenta/30 mb-5">
+                <span className="inline-block px-3 py-1 whitespace-nowrap rounded-full text-[9px] font-black uppercase tracking-wider bg-dhe-magenta/20 text-dhe-magenta border border-dhe-magenta/30 mb-5">
                   O Objetivo
                 </span>
                 <p className="text-sm sm:text-base text-white/90 leading-relaxed font-medium">
@@ -415,25 +415,25 @@ export function Dialogues() {
 
                   let gridClass = "";
                   if (active.photos.length === 1) {
-                    gridClass = "col-span-3 row-span-2";
+                    gridClass = "sm:col-span-3 sm:row-span-2";
                   } else if (active.photos.length === 2) {
-                    if (index === 0) gridClass = "col-span-2 row-span-2";
-                    if (index === 1) gridClass = "col-span-1 row-span-2";
+                    if (index === 0) gridClass = "sm:col-span-2 sm:row-span-2";
+                    if (index === 1) gridClass = "sm:col-span-1 sm:row-span-2";
                   } else if (active.photos.length === 3) {
-                    if (index === 0) gridClass = "col-span-2 row-span-2";
-                    if (index === 1) gridClass = "col-span-1 row-span-1";
-                    if (index === 2) gridClass = "col-span-1 row-span-1";
+                    if (index === 0) gridClass = "sm:col-span-2 sm:row-span-2";
+                    if (index === 1) gridClass = "sm:col-span-1 sm:row-span-1";
+                    if (index === 2) gridClass = "sm:col-span-1 sm:row-span-1";
                   } else if (active.photos.length === 4) {
-                    if (index === 0) gridClass = "col-span-2 row-span-2";
-                    if (index === 1) gridClass = "col-span-1 row-span-1";
-                    if (index === 2) gridClass = "col-span-1 row-span-1";
-                    if (index === 3) gridClass = "col-span-3 row-span-1";
+                    if (index === 0) gridClass = "sm:col-span-2 sm:row-span-2";
+                    if (index === 1) gridClass = "sm:col-span-1 sm:row-span-1";
+                    if (index === 2) gridClass = "sm:col-span-1 sm:row-span-1";
+                    if (index === 3) gridClass = "sm:col-span-3 sm:row-span-1";
                   } else { // 5 ou mais
-                    if (index === 0) gridClass = "col-span-2 row-span-2";
-                    if (index === 1) gridClass = "col-span-1 row-span-1";
-                    if (index === 2) gridClass = "col-span-1 row-span-1";
-                    if (index === 3) gridClass = "col-span-1 row-span-1";
-                    if (index === 4) gridClass = "col-span-2 row-span-1";
+                    if (index === 0) gridClass = "sm:col-span-2 sm:row-span-2";
+                    if (index === 1) gridClass = "sm:col-span-1 sm:row-span-1";
+                    if (index === 2) gridClass = "sm:col-span-1 sm:row-span-1";
+                    if (index === 3) gridClass = "sm:col-span-1 sm:row-span-1";
+                    if (index === 4) gridClass = "sm:col-span-2 sm:row-span-1";
                   }
 
                   const isLastWithMore = index === 4 && active.photos.length > 5;

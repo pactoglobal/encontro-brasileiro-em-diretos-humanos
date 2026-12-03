@@ -158,7 +158,7 @@ export function Navbar() {
               {isEdition && (
                 <Link
                   to="/edicoes"
-                  className="hidden sm:inline-flex items-center min-h-9 px-3 rounded-full text-[10px] font-extrabold uppercase tracking-[0.12em] border transition-colors"
+                  className="hidden sm:inline-flex items-center min-h-9 px-3 whitespace-nowrap rounded-full text-[10px] font-extrabold uppercase tracking-[0.12em] border transition-colors"
                   style={{
                     color: scrolled ? "#0C2540" : "#FFFFFF",
                     borderColor: scrolled ? "rgba(12,37,64,0.2)" : "rgba(255,255,255,0.3)",
@@ -178,7 +178,7 @@ export function Navbar() {
                     <Link
                       to={item.to}
                       aria-current={isActive ? "location" : undefined}
-                      className="relative inline-flex items-center min-h-11 px-3 rounded-full text-[10px] font-sans font-extrabold uppercase tracking-[0.12em] transition-colors duration-300 hover:opacity-100"
+                      className="relative inline-flex items-center min-h-11 px-2.5 2xl:px-3 whitespace-nowrap rounded-full text-[10px] font-sans font-extrabold uppercase tracking-[0.12em] transition-colors duration-300 hover:opacity-100"
                       style={{ color: linkColor(isActive) }}
                     >
                       {item.label}
@@ -202,7 +202,7 @@ export function Navbar() {
                 href={cta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 sm:px-5 text-[10px] font-sans font-extrabold uppercase tracking-[0.1em] rounded-full transition-all duration-300 hover:shadow-lg"
+                className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 sm:px-5 whitespace-nowrap text-[10px] font-sans font-extrabold uppercase tracking-[0.1em] rounded-full transition-all duration-300 hover:shadow-lg"
                 style={{
                   background: scrolled ? "#C8115F" : "#FFFFFF",
                   color: scrolled ? "#FFFFFF" : "#0C2540",

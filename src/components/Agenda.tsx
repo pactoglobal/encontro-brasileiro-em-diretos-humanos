@@ -169,7 +169,7 @@ function TimelineItem({
           {/* Badge + hora */}
           <div className="flex items-center justify-between gap-3 mb-3">
             <span
-              className="inline-flex items-center gap-1.5 text-[8px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-full border"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[8px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-full border"
               style={{
                 background: `${accent}18`,
                 color: accent,
@@ -179,7 +179,7 @@ function TimelineItem({
               <meta.Icon className="w-2.5 h-2.5" />
               {meta.label}
             </span>
-            <span className="text-[11px] font-black tabular-nums" style={{ color: accent }}>
+            <span className="shrink-0 whitespace-nowrap text-[11px] font-black tabular-nums" style={{ color: accent }}>
               {item.time}
             </span>
           </div>

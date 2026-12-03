@@ -216,7 +216,7 @@ export function CookieBanner() {
                   type="button"
                   onClick={handleAcceptEssential}
                   aria-label="Fechar aviso de cookies"
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -232,10 +232,10 @@ export function CookieBanner() {
                 <button
                   type="button"
                   onClick={() => setIsPrivacyModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-xs text-[#E8187A] hover:underline font-bold cursor-pointer"
+                  className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap text-xs text-[#E8187A] hover:underline font-bold cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  Ler Política de Privacidade completa
+                  Ler a Política de Privacidade
                 </button>
               </div>
 
@@ -244,7 +244,7 @@ export function CookieBanner() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-white/70 hover:text-white hover:underline transition-colors py-1 cursor-pointer"
+                  className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap text-xs font-bold text-white/70 hover:text-white hover:underline transition-colors cursor-pointer"
                 >
                   <Settings className="w-3.5 h-3.5 text-[#E8187A]" />
                   Personalizar
@@ -254,14 +254,14 @@ export function CookieBanner() {
                   <button
                     type="button"
                     onClick={handleAcceptEssential}
-                    className="px-4 py-2.5 rounded-full border border-white/25 bg-white/5 text-xs font-bold text-white/90 hover:bg-white/15 hover:border-white/40 transition-all text-center cursor-pointer"
+                    className="min-h-10 whitespace-nowrap px-4 py-2.5 rounded-full border border-white/25 bg-white/5 text-xs font-bold text-white/90 hover:bg-white/15 hover:border-white/40 transition-all text-center cursor-pointer"
                   >
                     Apenas Essenciais
                   </button>
                   <button
                     type="button"
                     onClick={handleAcceptAll}
-                    className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#E8187A] to-[#E05A3A] text-xs font-bold uppercase tracking-wider text-white shadow-md hover:shadow-lg hover:brightness-110 active:scale-95 transition-all text-center cursor-pointer"
+                    className="inline-flex min-h-10 items-center justify-center gap-1.5 whitespace-nowrap px-5 py-2.5 rounded-full bg-gradient-to-r from-[#E8187A] to-[#E05A3A] text-xs font-bold uppercase tracking-wider text-white shadow-md hover:shadow-lg hover:brightness-110 active:scale-95 transition-all text-center cursor-pointer"
                   >
                     <ShieldCheck className="w-3.5 h-3.5" />
                     Aceitar Todos
@@ -324,7 +324,7 @@ export function CookieBanner() {
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-sm font-bold text-white flex items-center gap-2">
                       Cookies Essenciais
-                      <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#4A8C3F]/30 text-[#4A8C3F] border border-[#4A8C3F]/40">
+                      <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 whitespace-nowrap rounded-full bg-[#4A8C3F]/30 text-[#4A8C3F] border border-[#4A8C3F]/40">
                         Sempre Ativo
                       </span>
                     </span>
@@ -393,14 +393,14 @@ export function CookieBanner() {
                   <button
                     type="button"
                     onClick={handleSavePreferences}
-                    className="w-full sm:w-auto px-6 py-3 rounded-full bg-white/10 border border-white/20 hover:bg-white/20 text-xs font-bold uppercase tracking-wider text-white transition-all text-center cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-3 whitespace-nowrap rounded-full bg-white/10 border border-white/20 hover:bg-white/20 text-xs font-bold uppercase tracking-wider text-white transition-all text-center cursor-pointer"
                   >
                     Salvar Escolhas
                   </button>
                   <button
                     type="button"
                     onClick={handleAcceptAll}
-                    className="w-full sm:w-auto px-6 py-3 rounded-full bg-gradient-to-r from-[#E8187A] to-[#E05A3A] text-xs font-bold uppercase tracking-wider text-white shadow-md hover:brightness-110 active:scale-95 transition-all text-center cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-3 whitespace-nowrap rounded-full bg-gradient-to-r from-[#E8187A] to-[#E05A3A] text-xs font-bold uppercase tracking-wider text-white shadow-md hover:brightness-110 active:scale-95 transition-all text-center cursor-pointer"
                   >
                     Aceitar Todos
                   </button>
@@ -480,7 +480,7 @@ export function CookieBanner() {
                 <button
                   type="button"
                   onClick={() => setConfirmationData((prev) => ({ ...prev, open: false }))}
-                  className="flex-1 py-2.5 rounded-full bg-gradient-to-r from-[#E8187A] to-[#E05A3A] text-xs font-bold uppercase tracking-wider text-white shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                  className="flex-1 py-2.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#E8187A] to-[#E05A3A] text-xs font-bold uppercase tracking-wider text-white shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer"
                 >
                   Entendido
                 </button>
@@ -621,7 +621,7 @@ export function CookieBanner() {
                 <button
                   type="button"
                   onClick={() => setIsPrivacyModalOpen(false)}
-                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#E8187A] to-[#E05A3A] text-xs font-bold uppercase tracking-wider text-white shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+                  className="px-6 py-2.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#E8187A] to-[#E05A3A] text-xs font-bold uppercase tracking-wider text-white shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer"
                 >
                   Entendi e Fechar
                 </button>

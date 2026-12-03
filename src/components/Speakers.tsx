@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "../hooks/useInView";
 
 import { SPEAKERS, type Speaker } from "../data/speakers";
+import { NoBreakHyphens } from "./ui/NoBreakHyphens";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -54,9 +55,9 @@ function SpeakerCard({ speaker }: { speaker: Speaker }) {
         </motion.div>
       )}
       <div>
-        <p className="text-sm font-bold text-dhe-navy leading-snug">{speaker.name}</p>
+        <p className="text-sm font-bold text-dhe-navy leading-snug"><NoBreakHyphens text={speaker.name} /></p>
         <p className="text-sm font-bold mt-0.5" style={{ color: speaker.accent }}>
-          {speaker.role}
+          <NoBreakHyphens text={speaker.role} />
         </p>
         <p className="text-xs mt-1 text-dhe-text-muted">{speaker.org}</p>
       </div>
@@ -97,16 +98,16 @@ export function Speakers() {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 grid-flow-row-dense"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 grid-flow-row-dense"
           >
             {/* Keynote Card — Fernanda Hopenhaym */}
             <motion.div
               variants={cardVariants}
-              className="md:col-span-2 md:row-span-2 p-8 rounded-[20px] bg-dhe-navy text-[#FAF9F6] flex flex-col justify-between select-none relative overflow-hidden group shadow-[0_24px_64px_rgba(12,37,64,0.2)] transition-all duration-300 hover:-translate-y-1"
+              className="sm:col-span-2 lg:row-span-2 p-8 rounded-[20px] bg-dhe-navy text-[#FAF9F6] flex flex-col justify-between select-none relative overflow-hidden group shadow-[0_24px_64px_rgba(12,37,64,0.2)] transition-all duration-300 hover:-translate-y-1"
             >
               <div className="absolute inset-0 opacity-[0.06] bg-cover bg-center bg-[url('/identity/kv-sem-fundo.png')]" />
               <div className="flex justify-between items-start relative z-10">
-                <span className="bg-dhe-magenta text-[9px] font-black text-white px-3 py-1 rounded-full uppercase tracking-[0.15em]">
+                <span className="bg-dhe-magenta text-[9px] font-black text-white px-3 py-1 whitespace-nowrap rounded-full uppercase tracking-[0.15em]">
                   Destaque ONU
                 </span>
                 <span className="text-[10px] font-black uppercase text-dhe-magenta tracking-widest">Keynote</span>

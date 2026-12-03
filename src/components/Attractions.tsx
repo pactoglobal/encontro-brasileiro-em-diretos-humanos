@@ -138,7 +138,7 @@ function ConfirmadoCard({ person, index }: { person: Confirmado; index: number }
       <div className="relative z-10 h-full flex flex-col justify-between p-5">
         <div>
           <span
-            className="inline-flex items-center gap-1.5 text-[8px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-full dhe-glass"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[8px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-full dhe-glass"
             style={{ color: "#fff", backgroundColor: `${person.accent}59`, border: `1px solid ${person.accent}80` }}
           >
             <span className="w-1 h-1 rounded-full" style={{ background: "#fff" }} />

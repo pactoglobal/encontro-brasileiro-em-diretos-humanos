@@ -81,7 +81,7 @@ export function Footer() {
                 const btn = document.querySelector('#adopt-website-id, .adopt-injector-container, [id*="goadopt"]') as HTMLElement;
                 if (btn) btn.click();
               }}
-              className="transition-colors hover:text-white underline cursor-pointer"
+              className="inline-flex min-h-10 items-center transition-colors hover:text-white underline cursor-pointer"
             >
               Política de Privacidade &amp; Cookies
             </button>
@@ -89,7 +89,7 @@ export function Footer() {
               href="https://www.pactoglobal.org.br"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-white"
+              className="inline-flex min-h-10 items-center transition-colors hover:text-white"
             >
               pactoglobal.org.br
             </a>

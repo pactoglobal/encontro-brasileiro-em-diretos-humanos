@@ -33,7 +33,7 @@ export function NextEditionCta() {
               </a>
               <Link
                 to="/#seja-parceiro"
-                className="inline-flex items-center justify-center gap-2 min-h-11 px-8 py-3.5 rounded-full border border-white/30 text-white text-xs font-bold uppercase tracking-[0.1em] hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 min-h-11 whitespace-nowrap px-6 sm:px-8 py-3.5 rounded-full border border-white/30 text-white text-xs font-bold uppercase tracking-[0.1em] hover:bg-white/10"
               >
                 Seja parceiro
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

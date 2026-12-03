@@ -16,7 +16,7 @@ export function PartnerBand() {
         </div>
         <Link
           to="/#seja-parceiro"
-          className="inline-flex items-center justify-center gap-2 min-h-11 px-8 py-3.5 rounded-full bg-white text-dhe-navy text-xs font-black uppercase tracking-[0.1em] shadow-lg transition-transform hover:-translate-y-0.5 shrink-0"
+          className="inline-flex items-center justify-center gap-2 min-h-11 whitespace-nowrap px-6 sm:px-8 py-3.5 rounded-full bg-white text-dhe-navy text-xs font-black uppercase tracking-[0.1em] shadow-lg transition-transform hover:-translate-y-0.5 shrink-0"
         >
           Quero ser parceiro
           <ArrowDown className="w-4 h-4" aria-hidden="true" />

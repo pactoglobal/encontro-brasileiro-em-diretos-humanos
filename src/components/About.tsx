@@ -73,7 +73,7 @@ export function About() {
             <div className="absolute inset-0 bg-gradient-to-br from-[#0C2540]/92 via-[#0C2540]/80 to-[#0C2540]/65" aria-hidden="true" />
             <PhotoCredit>Foto: Diálogo Regional Sudeste</PhotoCredit>
             <div className="relative z-10">
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white mb-6">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] px-3 py-1 whitespace-nowrap rounded-full bg-white/10 border border-white/15 text-white mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-dhe-green" aria-hidden="true" />
                 Por que existe
               </span>
@@ -130,7 +130,7 @@ export function About() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0C2540]/92 via-[#0C2540]/87 to-[#0C2540]/78" aria-hidden="true" />
             <PhotoCredit>Foto: Diálogo Regional Centro-Oeste</PhotoCredit>
-            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="flex-1 max-w-xl">
                 <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-dhe-magenta mb-5 border border-white/15" aria-hidden="true">
                   <Users className="w-5 h-5" />
@@ -143,7 +143,7 @@ export function About() {
                   Uma coalizão diversa de atores estratégicos, com participação efetiva de titulares de direitos.
                 </p>
               </div>
-              <ul className="flex flex-wrap gap-2.5 md:max-w-md">
+              <ul className="flex flex-wrap gap-2.5 lg:max-w-md">
                 {AUDIENCE_SECTORS.map((tag) => (
                   <li key={tag} className="text-xs font-bold px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white">
                     {tag}

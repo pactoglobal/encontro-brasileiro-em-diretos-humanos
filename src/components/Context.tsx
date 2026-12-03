@@ -136,7 +136,7 @@ export function Context() {
               to={`${LATEST_EDITION.path}#dialogos`}
               className="mt-4 inline-flex items-center gap-1.5 min-h-11 text-xs font-black uppercase tracking-wider text-dhe-magenta-ink hover:text-dhe-navy"
             >
-              Ver fotos de todas as etapas dos Diálogos
+              Ver fotos dos Diálogos
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </figure>

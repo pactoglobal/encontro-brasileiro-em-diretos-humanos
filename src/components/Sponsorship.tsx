@@ -121,7 +121,7 @@ export function Sponsorship() {
                 href={interest.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 min-h-11 px-5 rounded-full border border-white/30 text-white text-[11px] font-bold uppercase tracking-wider hover:bg-white/10 shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 min-h-11 px-5 whitespace-nowrap rounded-full border border-white/30 text-white text-[11px] font-bold uppercase tracking-wider hover:bg-white/10 shrink-0"
               >
                 {interest.label}
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

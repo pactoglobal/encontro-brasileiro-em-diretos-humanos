@@ -85,7 +85,7 @@ export function LastEdition({ edition = LATEST_EDITION }: { edition?: Edition })
 
             <ul className="flex flex-wrap gap-3 mt-6">
               {meta.map(({ Icon, text }) => (
-                <li key={text} className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-white/10 border border-white/15 px-4 py-2.5 rounded-full">
+                <li key={text} className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold leading-snug text-white bg-white/10 border border-white/15 px-3.5 sm:px-4 py-2.5 rounded-2xl">
                   <Icon className="w-4 h-4 text-dhe-magenta shrink-0" aria-hidden="true" />
                   {text}
                 </li>
@@ -154,7 +154,7 @@ export function LastEdition({ edition = LATEST_EDITION }: { edition?: Edition })
           </Link>
           <Link
             to={`${edition.path}#palestrantes`}
-            className="inline-flex items-center justify-center gap-2 min-h-11 px-8 py-3.5 rounded-full border border-white/30 text-white text-xs font-bold uppercase tracking-[0.1em] transition-colors hover:bg-white/10"
+            className="inline-flex items-center justify-center gap-2 min-h-11 whitespace-nowrap px-6 sm:px-8 py-3.5 rounded-full border border-white/30 text-white text-xs font-bold uppercase tracking-[0.1em] transition-colors hover:bg-white/10"
           >
             Ver palestrantes
           </Link>

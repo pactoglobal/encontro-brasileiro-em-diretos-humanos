@@ -1,6 +1,7 @@
 import { LATEST_EDITION, type GalleryImage } from "../data/editions";
 import { DIALOGUES_GALLERY, HAS_GALLERY } from "../data/gallery";
 import { SectionHeader } from "./ui/SectionHeader";
+import { NoBreakHyphens } from "./ui/NoBreakHyphens";
 
 function PhotoGrid({ images }: { images: GalleryImage[] }) {
   return (
@@ -17,7 +18,7 @@ function PhotoGrid({ images }: { images: GalleryImage[] }) {
               }`}
             />
             <figcaption className="absolute inset-x-0 bottom-0 px-3 py-2 text-[11px] font-bold text-white bg-gradient-to-t from-black/75 to-transparent">
-              {image.alt}
+              <NoBreakHyphens text={image.alt} />
               {image.credit && <span className="block font-normal text-white/80">Foto: {image.credit}</span>}
             </figcaption>
           </figure>
