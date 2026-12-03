@@ -6,11 +6,34 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring" as const, stiffness: 90, damping: 16 } },
 };
 
-export function Organizers() {
+interface OrganizersProps {
+  /** "home" = bloco "Sobre o Pacto"; "edition" = acervo da página /2026. */
+  variant?: "home" | "edition";
+}
+
+const COPY = {
+  home: {
+    id: "realizacao",
+    label: "Realização e parceiros",
+    title: "Quem tornou a 1ª edição possível",
+    description: "Co-realizadores, patrocinadores, apoiadores e parceiros da 1ª edição (2026).",
+    sponsorLabel: "Patrocinadores da 1ª edição",
+  },
+  edition: {
+    id: "organizadores",
+    label: "Realizadores",
+    title: "Organizadores e parceiros",
+    description: "Instituições que tornaram a 1ª edição possível.",
+    sponsorLabel: "Patrocínio",
+  },
+} as const;
+
+export function Organizers({ variant = "edition" }: OrganizersProps) {
   const [ref, inView] = useInView();
+  const copy = COPY[variant];
 
   return (
-    <section id="organizadores" className="dhe-section-alt relative overflow-hidden">
+    <section id={copy.id} aria-labelledby={`${copy.id}-title`} className="dhe-section-alt relative overflow-hidden">
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-dhe-green/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-dhe-magenta/4 rounded-full blur-3xl pointer-events-none" />
 
@@ -21,16 +44,14 @@ export function Organizers() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ type: "spring", stiffness: 60, damping: 15 }}
         >
-          <p className="dhe-section-label">Realizadores</p>
+          <p className="dhe-section-label">{copy.label}</p>
           <div className="dhe-stripe-divider">
             <span /><span /><span /><span />
           </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-black text-dhe-navy mb-3">
-            Organizadores e Parceiros
+          <h2 id={`${copy.id}-title`} className="text-3xl sm:text-4xl font-display font-black text-dhe-navy mb-3">
+            {copy.title}
           </h2>
-          <p className="text-base text-dhe-text-muted mb-10">
-            Instituições que tornam este encontro possível
-          </p>
+          <p className="text-base text-dhe-text-muted mb-10">{copy.description}</p>
 
           {inView && (
             <motion.div
@@ -51,7 +72,7 @@ export function Organizers() {
                 
                 {/* 1. REALIZAÇÃO */}
                 <div className="flex flex-col gap-3 pb-6 lg:pb-0 lg:pr-8 lg:w-[22%]">
-                  <span className="text-[9px] font-black uppercase tracking-[0.25em] text-dhe-magenta">
+                  <span className="text-[9px] font-black uppercase tracking-[0.25em] text-dhe-magenta-ink">
                     Realização
                   </span>
                   <div className="h-12 flex items-center justify-start mt-2">
@@ -65,7 +86,7 @@ export function Organizers() {
 
                 {/* 2. CORREALIZAÇÃO */}
                 <div className="flex flex-col gap-3 pt-6 lg:pt-0 lg:px-8 lg:w-[38%]">
-                  <span className="text-[9px] font-black uppercase tracking-[0.25em] text-dhe-green">
+                  <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#2F6B27]">
                     Correalização
                   </span>
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-5 mt-2">
@@ -99,7 +120,7 @@ export function Organizers() {
                 {/* 3. PATROCÍNIO */}
                 <div className="flex flex-col gap-3 pt-6 lg:pt-0 lg:px-8 lg:w-[15%]">
                   <span className="text-[9px] font-black uppercase tracking-[0.25em] text-dhe-navy">
-                    Patrocínio
+                    {copy.sponsorLabel}
                   </span>
                   <div className="flex flex-col items-start justify-center gap-2 mt-1">
                     <img
@@ -117,7 +138,7 @@ export function Organizers() {
 
                 {/* 4. APOIO */}
                 <div className="flex flex-col gap-3 pt-6 lg:pt-0 lg:px-8 lg:w-[15%]">
-                  <span className="text-[9px] font-black uppercase tracking-[0.25em] text-dhe-magenta">
+                  <span className="text-[9px] font-black uppercase tracking-[0.25em] text-dhe-magenta-ink">
                     Apoio
                   </span>
                   <div className="flex flex-wrap items-center gap-5 mt-2">

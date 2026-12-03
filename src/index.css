@@ -39,6 +39,9 @@
   --color-dhe-maroon:   #7B2D1E;
   --color-dhe-navy:     #0C2540;
   --color-dhe-crimson:  #CC2222;
+  --color-dhe-magenta-ink:   #B0105C; /* texto pequeno sobre claro (AA) */
+  --color-dhe-magenta-deep:  #C8115F; /* fundo para texto branco (AA) */
+  --color-dhe-magenta-light: #FF6FB5; /* texto sobre navy (AA) */
 
   /* Backgrounds — tons de areia do KV */
   --color-dhe-bg:       #F1EFEA;
@@ -72,6 +75,34 @@ html {
     font-size: 17px; /* Central strategy: scale base font size from 16px to 17px for premium high-readability typography */
   }
 }
+
+/* Foco visível consistente (sobrepõe focus:outline-none legado) */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-dhe-magenta) !important;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.dhe-on-dark a:focus-visible,
+.dhe-on-dark button:focus-visible {
+  outline-color: #FFFFFF !important;
+}
+
+/* Link "pular para o conteúdo" */
+.dhe-skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: var(--color-dhe-navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.dhe-skip-link:focus { top: 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -153,6 +184,7 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 4px 20px rgba(232, 24, 122, 0.3);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none;
+  white-space: nowrap;
 }
 .dhe-btn-primary:hover {
   transform: translateY(-2px);
@@ -178,6 +210,15 @@ h1, h2, h3, h4, h5, h6 {
   cursor: pointer;
   transition: all 0.25s ease;
   text-decoration: none;
+  white-space: nowrap;
+}
+/* Telas muito estreitas: menos respiro lateral para o rótulo caber em uma linha */
+@media (max-width: 399px) {
+  .dhe-btn-primary,
+  .dhe-btn-outline {
+    padding-inline: 1.25rem;
+    letter-spacing: 0.06em;
+  }
 }
 .dhe-btn-outline:hover {
   background: var(--color-dhe-navy);
@@ -216,9 +257,12 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 800;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-dhe-magenta);
+  /* Magenta escurecido para contraste AA em texto pequeno sobre areia/branco */
+  color: var(--color-dhe-magenta-ink);
   margin-bottom: 0.75rem;
 }
+/* Em fundos escuros, magenta clareado (AA sobre navy) */
+.dhe-on-dark .dhe-section-label { color: var(--color-dhe-magenta-light); }
 
 /* Divisor de faixas coloridas (identidade do KV) */
 .dhe-stripe-divider {

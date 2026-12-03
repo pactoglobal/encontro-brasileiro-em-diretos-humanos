@@ -12,19 +12,19 @@
     <!-- Preload da fonte crítica do H1 -->
     <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/Flama-Black.woff2" crossorigin="anonymous" />
 
-    <title>I Encontro Brasileiro de Direitos Humanos e Empresas 2026 | Pacto Global da ONU</title>
-    <meta name="description" content="I Encontro Brasileiro de Direitos Humanos e Empresas (04 de agosto de 2026, Cinemateca Brasileira, São Paulo). Organizado pelo Pacto Global da ONU - Rede Brasil. Conectando setor privado, sociedade civil, poder público e academia." />
-    <meta name="keywords" content="Direitos Humanos e Empresas, DH&E 2026, Pacto Global ONU, Rede Brasil Pacto Global, ESG, Sustentabilidade Empresarial, Cinemateca Brasileira, ODS ONU, DEI, Conduta Empresarial Responsável, ACNUDH, OIT, OCDE" />
+    <title>Encontro Brasileiro de Direitos Humanos e Empresas | Pacto Global da ONU – Rede Brasil</title>
+    <meta name="description" content="Encontro nacional multiator sobre Empresas e Direitos Humanos, organizado pelo Pacto Global da ONU – Rede Brasil. A 2ª edição está em preparação para 2027. Reviva a 1ª edição: programação, palestrantes e parceiros." />
+    <meta name="keywords" content="Encontro Brasileiro de Direitos Humanos e Empresas, Direitos Humanos e Empresas, Conduta Empresarial Responsável, Pacto Global ONU, Rede Brasil Pacto Global, Princípios Orientadores da ONU, ACNUDH, OIT, OCDE, ESG, ODS" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph / Facebook (valores da home; as rotas atualizam via JS em useDocumentMeta) -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:url" content="https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/" />
     <meta property="og:site_name" content="Pacto Global da ONU — Rede Brasil" />
-    <meta property="og:title" content="I Encontro Brasileiro de Direitos Humanos e Empresas 2026" />
-    <meta property="og:description" content="04 de agosto de 2026 · Cinemateca Brasileira, São Paulo. O principal encontro nacional multiator sobre Direitos Humanos e Conduta Empresarial Responsável no Brasil." />
+    <meta property="og:title" content="Encontro Brasileiro de Direitos Humanos e Empresas | Pacto Global da ONU – Rede Brasil" />
+    <meta property="og:description" content="Encontro nacional multiator sobre Empresas e Direitos Humanos. 2ª edição em preparação (2027). Reviva a 1ª edição, realizada em 04 de agosto de 2026 na Cinemateca Brasileira." />
     <meta property="og:image" content="https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/identity/kv.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -32,24 +32,56 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/" />
-    <meta name="twitter:title" content="I Encontro Brasileiro de Direitos Humanos e Empresas 2026" />
-    <meta name="twitter:description" content="04 de agosto de 2026 · Cinemateca Brasileira, São Paulo. Organizado pelo Pacto Global da ONU - Rede Brasil." />
+    <meta name="twitter:title" content="Encontro Brasileiro de Direitos Humanos e Empresas | Pacto Global da ONU – Rede Brasil" />
+    <meta name="twitter:description" content="Encontro nacional multiator sobre Empresas e Direitos Humanos. 2ª edição em preparação (2027)." />
     <meta name="twitter:image" content="https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/identity/kv.png" />
 
-    <!-- Schema.org JSON-LD Structured Data para SEO e Rich Results do Google -->
+    <!--
+      Schema.org JSON-LD. Mantido à mão: ao virar a fase da edição ou mudar o
+      FAQ (src/data/faq.ts), atualize este bloco — ver docs/RUNBOOK-EDICOES.md.
+      eventStatus da 1ª edição: schema.org não tem status "realizado"; para um
+      evento que aconteceu conforme planejado, o correto é EventScheduled.
+    -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/#organization",
+            "name": "Pacto Global da ONU – Rede Brasil",
+            "url": "https://www.pactoglobal.org.br",
+            "logo": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/identity/logo-pacto-global.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/#website",
+            "url": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/",
+            "name": "Encontro Brasileiro de Direitos Humanos e Empresas",
+            "publisher": { "@id": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/#organization" },
+            "inLanguage": "pt-BR"
+          },
+          {
+            "@type": "EventSeries",
+            "@id": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/#series",
+            "name": "Encontro Brasileiro de Direitos Humanos e Empresas",
+            "url": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/",
+            "description": "Encontro nacional multiator sobre Empresas e Direitos Humanos e conduta empresarial responsável, que reúne empresas, sociedade civil, poder público, academia, organismos internacionais e titulares de direitos.",
+            "organizer": { "@id": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/#organization" },
+            "image": ["https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/identity/kv.png"],
+            "subEvent": [{ "@id": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/2026#event" }]
+          },
+          {
             "@type": "Event",
-            "@id": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/#event",
+            "@id": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/2026#event",
             "name": "I Encontro Brasileiro de Direitos Humanos e Empresas",
-            "subtitle": "Pluralidade que Constrói",
+            "alternateName": "Pluralidade que Constrói",
+            "url": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/2026",
             "startDate": "2026-08-04T09:00:00-03:00",
             "endDate": "2026-08-04T20:00:00-03:00",
             "eventStatus": "https://schema.org/EventScheduled",
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "superEvent": { "@id": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/#series" },
             "location": {
               "@type": "Place",
               "name": "Cinemateca Brasileira",
@@ -58,30 +90,12 @@
                 "streetAddress": "Largo Senador Raul Cardoso, 207 - Vila Clementino",
                 "addressLocality": "São Paulo",
                 "addressRegion": "SP",
-                "postalCode": "04029-070",
                 "addressCountry": "BR"
               }
             },
-            "image": [
-              "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/identity/kv.png"
-            ],
-            "description": "O I Encontro Brasileiro de Direitos Humanos e Empresas reúne lideranças empresariais, sociedade civil, poder público, academia e titulares de direitos para debater conduta empresarial responsável e sustentabilidade.",
-            "organizer": {
-              "@type": "Organization",
-              "name": "Pacto Global da ONU - Rede Brasil",
-              "url": "https://www.pactoglobal.org.br"
-            }
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/#website",
-            "url": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/",
-            "name": "I Encontro Brasileiro de Direitos Humanos e Empresas 2026",
-            "publisher": {
-              "@type": "Organization",
-              "name": "Pacto Global da ONU - Rede Brasil"
-            },
-            "inLanguage": "pt-BR"
+            "image": ["https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/identity/kv.png"],
+            "description": "1ª edição do Encontro Brasileiro de Direitos Humanos e Empresas, com o tema Pluralidade que Constrói, realizada em 04 de agosto de 2026 na Cinemateca Brasileira, em São Paulo.",
+            "organizer": { "@id": "https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/#organization" }
           },
           {
             "@type": "FAQPage",
@@ -89,35 +103,38 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "O que é o I Encontro Brasileiro de Direitos Humanos e Empresas?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "É o principal encontro nacional multiator sobre Direitos Humanos e Conduta Empresarial Responsável, organizado pelo Pacto Global da ONU - Rede Brasil, conectando setor privado, sociedade civil, poder público e academia."
-                }
+                "name": "O que é o Encontro Brasileiro de Direitos Humanos e Empresas?",
+                "acceptedAnswer": { "@type": "Answer", "text": "É um encontro nacional multiator sobre Empresas e Direitos Humanos e conduta empresarial responsável. Reúne empresas, sociedade civil, poder público, academia, organismos internacionais e titulares de direitos para debater a agenda de forma crítica e orientada à ação." }
               },
               {
                 "@type": "Question",
-                "name": "Quando e onde acontece o I Encontro Brasileiro de Direitos Humanos e Empresas 2026?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No dia 04 de agosto de 2026, das 09h00 às 20h00, na Cinemateca Brasileira (Largo Senador Raul Cardoso, 207 - Vila Clementino, São Paulo - SP)."
-                }
+                "name": "Quem organiza o Encontro?",
+                "acceptedAnswer": { "@type": "Answer", "text": "O Encontro é organizado pelo Pacto Global da ONU – Rede Brasil. Na 1ª edição, a realização foi da ADHE, com co-realização de OIT, OCDE, ACNUDH e Global Gateway/União Europeia, entre outros parceiros." }
               },
               {
                 "@type": "Question",
-                "name": "Quem organiza o I Encontro Brasileiro de Direitos Humanos e Empresas?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "O evento é organizado pelo Pacto Global da ONU - Rede Brasil, a maior iniciativa de sustentabilidade corporativa do mundo."
-                }
+                "name": "Quando e onde será a 2ª edição?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A 2ª edição está em preparação para 2027. Data e local ainda serão anunciados. Deixe seu contato para ser avisado(a) assim que forem confirmados." }
               },
               {
                 "@type": "Question",
-                "name": "Qual é a modalidade de participação no evento?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "O encontro presencial na Cinemateca Brasileira é exclusivo para convidados (lideranças empresariais, representantes de governos, movimentos sociais e academia)."
-                }
+                "name": "Como faço para participar?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A 1ª edição foi gratuita e realizada para convidados — representantes de empresas, movimentos sociais, poder público, academia e organismos internacionais. O formato de participação da 2ª edição será divulgado junto com a abertura das inscrições; registre seu interesse para receber o aviso." }
+              },
+              {
+                "@type": "Question",
+                "name": "Como minha organização pode apoiar ou patrocinar o Encontro?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Fale com Rafael Carmo, da área de Parcerias e Apoio do Pacto Global – Rede Brasil, pelo e-mail rafael.carmo@pactoglobal.org.br, para conhecer as cotas e contrapartidas da 2ª edição." }
+              },
+              {
+                "@type": "Question",
+                "name": "Onde vejo a programação e os palestrantes da 1ª edição?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A página da 1ª edição (https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/2026) reúne a programação completa por sala, os palestrantes, a Área Empreendedora e os Diálogos que antecederam o Encontro." }
+              },
+              {
+                "@type": "Question",
+                "name": "Sou da imprensa. Com quem falo?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Por enquanto, o canal oficial de contato do Encontro é rsvp@pactoglobal.org.br. Indique Imprensa no assunto da mensagem." }
               }
             ]
           }

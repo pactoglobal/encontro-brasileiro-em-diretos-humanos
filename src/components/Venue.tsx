@@ -29,7 +29,7 @@ export function Venue() {
   };
 
   return (
-    <section id="local" className="relative overflow-hidden py-20 lg:py-28" style={{ background: "#071828" }}>
+    <section id="local" aria-labelledby="local-title" className="dhe-on-dark relative overflow-hidden py-20 lg:py-28" style={{ background: "#071828" }}>
       {/* Background gradients for premium mood */}
       <div className="absolute inset-0 pointer-events-none">
         <div
@@ -54,7 +54,7 @@ export function Venue() {
             transition={{ type: "spring", stiffness: 60, damping: 15 }}
             className="lg:col-span-6 flex flex-col"
           >
-            <p className="dhe-section-label">Local do Evento</p>
+            <p className="dhe-section-label">Local da 1ª edição</p>
             <div className="dhe-stripe-divider">
               <span />
               <span />
@@ -62,15 +62,20 @@ export function Venue() {
               <span />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-display font-black mb-3" style={{ color: "#ffffff" }}>
+            <h2 id="local-title" className="text-3xl sm:text-4xl font-display font-black mb-3" style={{ color: "#ffffff" }}>
               Cinemateca Brasileira
             </h2>
             <p className="text-sm sm:text-base text-white/80 font-medium">
               Largo Sen. Raul Cardoso, 207 — Vila Clementino
             </p>
-            <p className="text-xs sm:text-sm text-white/60 mb-8">
+            <p className="text-xs sm:text-sm text-white/75 mb-6">
               São Paulo – SP · CEP 04021-070
             </p>
+            <p className="text-sm sm:text-base text-white/90 leading-relaxed mb-8 max-w-lg">
+              A 1ª edição ocupou as salas Grande Otelo e Oscarito e o Foyer Grande Otelo, espaço histórico e
+              cultural de São Paulo.
+            </p>
+            <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-white/75 mb-4">Como chegar à Cinemateca</h3>
 
             {/* Como chegar */}
             <motion.div

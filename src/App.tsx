@@ -1,91 +1,77 @@
 import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { Navbar } from "./components/Navbar";
-import { Hero } from "./components/Hero";
-import { About } from "./components/About";
-import { Dialogues } from "./components/Dialogues";
-import { Speakers } from "./components/Speakers";
-import { EntrepreneurArea } from "./components/EntrepreneurArea";
-import { Attractions } from "./components/Attractions";
-import { Agenda } from "./components/Agenda";
-import { Venue } from "./components/Venue";
-import { Organizers } from "./components/Organizers";
-import { Sponsorship } from "./components/Sponsorship";
-import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { CookieBanner } from "./components/CookieBanner";
+import { HomePage } from "./pages/HomePage";
+import { EditionsPage } from "./pages/EditionsPage";
+import { Edition2026Page } from "./pages/Edition2026Page";
+import { hashToId, installHistoryScroll, matchRoute, navigate, scrollToHash, usePath } from "./router";
 
-// Robust routing support for hash URLs on initial load (like /#/sobre)
-function useHashScroll() {
+/**
+ * Links antigos da landing pré-evento usavam "#/secao" numa página única.
+ * Seções que viraram acervo agora moram em /2026; as demais seguem na home.
+ */
+const LEGACY_HASH_TARGETS: Record<string, string> = {
+  programacao: "/2026#programacao",
+  palestrantes: "/2026#palestrantes",
+  empreendedores: "/2026#empreendedores",
+  dialogos: "/2026#dialogos",
+  local: "/2026#local",
+  atracoes: "/2026#atracoes",
+  organizadores: "/2026#organizadores",
+  sobre: "/#sobre",
+  patrocinio: "/#seja-parceiro",
+  contato: "/#seja-parceiro",
+};
+
+function legacyTarget(pathname: string, hash: string): string | null {
+  if (pathname !== "/" || !hash) return null;
+  return LEGACY_HASH_TARGETS[hashToId(hash)] ?? null;
+}
+
+function useInitialRouting(): void {
   useEffect(() => {
-    if ("scrollRestoration" in history) {
-      history.scrollRestoration = "manual";
-    }
+    const cleanup = installHistoryScroll();
+    const { pathname, hash } = window.location;
+    // Rota desconhecida → home (sem conteúdo duplicado em URLs aleatórias).
+    const route = matchRoute(pathname) ?? "/";
+    const legacy = legacyTarget(route, hash);
 
-    // Capture standard #sobre or hash routers like #/sobre
-    const rawHash = window.location.hash;
-    const cleanId = rawHash.replace("#/", "").replace("#", "");
-    if (!cleanId) return;
+    if (legacy) navigate(legacy, { replace: true });
+    else if (!matchRoute(pathname)) navigate(`/${hash}`, { replace: true });
+    else if (hash) scrollToHash(hash);
 
-    let cancelled = false;
-
-    const scrollToHash = (): boolean => {
-      if (cancelled) return false;
-      const el = document.getElementById(cleanId);
-      if (!el) return false;
-      
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 96;
-      window.scrollTo({ top, behavior: "instant" });
-      return true;
+    // Link antigo aberto com a página já carregada (troca só de hash).
+    const onHashChange = () => {
+      const target = legacyTarget(matchRoute(window.location.pathname) ?? "/", window.location.hash);
+      if (target) navigate(target, { replace: true });
     };
-
-    // Delay measurement to ensure React rendering is completed
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (scrollToHash()) return;
-
-        // Fallback polling for dynamically rendered components
-        let attempts = 0;
-        const interval = setInterval(() => {
-          if (scrollToHash() || ++attempts >= 30) clearInterval(interval);
-        }, 100);
-      });
-    });
-
+    window.addEventListener("hashchange", onHashChange);
     return () => {
-      cancelled = true;
+      cleanup();
+      window.removeEventListener("hashchange", onHashChange);
     };
   }, []);
 }
 
+function CurrentPage() {
+  const route = matchRoute(usePath());
+  if (route === "/edicoes") return <EditionsPage />;
+  if (route === "/2026") return <Edition2026Page />;
+  return <HomePage />;
+}
+
 function App() {
-  useHashScroll();
+  useInitialRouting();
 
   return (
     // reducedMotion="user": respeita prefers-reduced-motion do sistema em todo
-    // motion.* da árvore (springs, hover, Ken Burns, flip do countdown) sem
-    // precisar tocar cada componente individualmente.
+    // motion.* da árvore sem precisar tocar cada componente individualmente.
     <MotionConfig reducedMotion="user">
       <Navbar />
-      <main>
-        {/* ATO 1 — A PROMESSA & APRESENTAÇÃO */}
-        <Hero />
-        <About />
-        <Agenda />
-
-        {/* ATO 2 — QUEM FAZ ACONTECER */}
-        <Speakers />
-        <EntrepreneurArea />
-        <Dialogues />
-
-        {/* ATO 3 — VIVENCIAL & ATRAÇÕES */}
-        <Venue />
-        <Attractions />
-
-        {/* ATO 4 — APOIO & CONVERSÃO */}
-        <Organizers />
-        <Sponsorship />
-        <Contact />
+      <main id="conteudo" tabIndex={-1} className="outline-none">
+        <CurrentPage />
       </main>
       <Footer />
       <CookieBanner />
