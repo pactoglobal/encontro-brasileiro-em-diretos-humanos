@@ -1,15 +1,18 @@
+import { Link } from "../router";
+import { EDITIONS, NEXT_EDITION, ORGANIZER, nextEditionBadge, nextEditionStatusLabel } from "../data/editions";
+
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t" style={{ borderColor: "#D8D4C7", background: "var(--color-dhe-navy)" }}>
+    <footer className="dhe-on-dark border-t" style={{ borderColor: "#D8D4C7", background: "var(--color-dhe-navy)" }}>
       <div className="dhe-container py-12">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Logo */}
           <div className="flex items-center gap-4">
             <img
               src="/identity/logo-evento.png"
-              alt="Encontro DH&E Brasil 2026"
+              alt="Encontro Brasileiro de Direitos Humanos e Empresas"
               width={625}
               height={429}
               className="h-10 w-auto object-contain opacity-95"
@@ -17,23 +20,42 @@ export function Footer() {
             />
           </div>
 
-          {/* Info */}
+          {/* Info perene: próxima edição + acervo */}
           <div className="text-center sm:text-right text-dhe-bg">
             <p className="text-xs font-bold mb-1">
-              04 de agosto de 2026 · Cinemateca Brasileira, São Paulo
+              {nextEditionBadge()} · {nextEditionStatusLabel()}
             </p>
-            <p className="text-xs opacity-75">
-              Realização: ADHE & Pacto Global — Rede Brasil
-            </p>
+            <p className="text-xs text-white/80 mb-2">Organização: {ORGANIZER}</p>
+            <nav aria-label="Acervo de edições">
+              <ul className="flex flex-wrap justify-center sm:justify-end gap-x-4 text-xs">
+                <li>
+                  <Link to="/edicoes" className="inline-flex items-center min-h-11 underline-offset-4 hover:underline">
+                    Todas as edições
+                  </Link>
+                </li>
+                {EDITIONS.map((edition) => (
+                  <li key={edition.slug}>
+                    <Link to={edition.path} className="inline-flex items-center min-h-11 underline-offset-4 hover:underline">
+                      {edition.ordinal} ({edition.year})
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <a href={NEXT_EDITION.interestUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 underline-offset-4 hover:underline">
+                    Receber novidades<span className="sr-only"> (abre em nova aba)</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
           </div>
         </div>
 
         <div
           className="mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs border-t"
-          style={{ borderColor: "rgba(250, 249, 246, 0.15)", color: "rgba(250, 249, 246, 0.6)" }}
+          style={{ borderColor: "rgba(250, 249, 246, 0.15)", color: "rgba(250, 249, 246, 0.78)" }}
         >
           <p>© {year} Pacto Global — Rede Brasil. Todos os direitos reservados.</p>
-          <div className="flex gap-3">
+          <div className="flex gap-3" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-dhe-magenta)]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-dhe-maroon)]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-dhe-green)]" />

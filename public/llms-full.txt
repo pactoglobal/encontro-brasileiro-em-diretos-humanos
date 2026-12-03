@@ -1,41 +1,55 @@
-# I Encontro Brasileiro de Direitos Humanos e Empresas 2026 — Documentação Completa para LLMs & Motores de IA
+# Encontro Brasileiro de Direitos Humanos e Empresas — Documentação completa para LLMs e motores de IA
 
-> Documentação oficial em formato Markdown otimizado para extração por modelos de linguagem (ChatGPT, Gemini, Perplexity, Claude, Bing Copilot).
+> Documentação oficial em Markdown, otimizada para extração por modelos de linguagem. Atualizada em 03 de dezembro de 2026.
 
-## Visão Geral do Evento
-O **I Encontro Brasileiro de Direitos Humanos e Empresas** (DH&E Brasil 2026) é o primeiro grande fórum nacional dedicado a promover a conduta empresarial responsável, o respeito aos Direitos Humanos no setor produtivo e a sustentabilidade corporativa.
+## Visão geral
+O **Encontro Brasileiro de Direitos Humanos e Empresas** é um encontro nacional multiator dedicado à conduta empresarial responsável e ao respeito aos Direitos Humanos no setor produtivo, organizado pelo **Pacto Global da ONU – Rede Brasil**.
 
-Organizado pela **Rede Brasil do Pacto Global da ONU**, o evento será realizado no dia **04 de agosto de 2026**, das **09h00 às 20h00**, no complexo histórico da **Cinemateca Brasileira**, em São Paulo.
+- **1ª edição (realizada)**: 04 de agosto de 2026, Cinemateca Brasileira, São Paulo — tema "Pluralidade que Constrói".
+- **2ª edição (em preparação)**: 2027 — data e local a anunciar.
 
 ---
 
-## Ficha Técnica do Evento
-- **Título**: I Encontro Brasileiro de Direitos Humanos e Empresas 2026
-- **Slogan**: Pluralidade que Constrói
-- **Organizador**: Pacto Global da ONU - Rede Brasil
-- **Data**: Terça-feira, 04 de agosto de 2026
+## Ficha da 1ª edição (2026)
+- **Nome**: I Encontro Brasileiro de Direitos Humanos e Empresas
+- **Tema**: Pluralidade que Constrói
+- **Data**: terça-feira, 04 de agosto de 2026
 - **Horário**: 09h00 – 20h00 (BRT)
-- **Local**: Cinemateca Brasileira (Largo Senador Raul Cardoso, 207 - Vila Clementino, São Paulo - SP)
-- **Público-Alvo**: Lideranças empresariais (CEOs, diretores de ESG, sustentabilidade e compliance), representantes de órgãos governamentais, organizações da sociedade civil, lideranças comunitárias, acadêmicos e organismos internacionais (ONU, ACNUDH, OIT, OCDE).
-- **Participação**: Presencial, exclusiva para convidados com credenciamento prévio.
+- **Local**: Cinemateca Brasileira (Largo Senador Raul Cardoso, 207 – Vila Clementino, São Paulo – SP)
+- **Espaços**: Sala Grande Otelo, Sala Oscarito e Foyer Grande Otelo
+- **Participação**: presencial, gratuita, para convidados
+- **Realização**: ADHE · **Co-realização**: Pacto Global da ONU – Rede Brasil, Global Gateway/União Europeia, ACNUDH, OIT e OCDE · **Patrocínio**: Petrobras e Globo · **Apoio**: Rede Mulher Empreendedora e Fórum Empresas com Refugiados · **Parceiro de espaço**: Cinemateca Brasileira
+
+### Programação
+- 13 sessões de conteúdo: abertura institucional, 6 painéis, 5 rodas de conversa e 1 bate-papo
+- Temas: Empresas e Direitos Humanos em um mundo em transformação; implementação da agenda; Consentimento Livre, Prévio e Informado (CLPI); mineração para a transição energética; instrumentos da agenda; agroindústria e cadeias de valor; DEI; justiça climática para povos indígenas e comunidades tradicionais; social washing; primeira infância e juventudes; IA e Direitos Humanos; economia circular e autonomia das mulheres
+- Área Empreendedora com negócios de impacto
+- Programação cultural: atrações artísticas e exibição de filme seguida de debate
+- Programação completa e palestrantes: https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/2026
+
+### Diálogos que antecederam o Encontro
+Jornada iniciada na 69ª CSW da ONU (Nova York), com cinco Diálogos Regionais (São Paulo, Brasília, Curitiba, Manaus e Recife) e um Diálogo Nacional de síntese em São Paulo, conectada ao Fórum Regional de Empresas e Direitos Humanos (co-realizado por OIT, ACNUDH e OCDE) e ao Fórum Global da ONU sobre Empresas e Direitos Humanos, em Genebra.
 
 ---
 
-## Programação e Estrutura
-- **Mais de 30 Painelistas**: Especialistas nacionais e internacionais em Direitos Humanos, Trabalho Decente, Equidade Racial e de Gênero, Transição Justa e Meio Ambiente.
-- **Salas Temáticas Simultâneas**: Plenária principal e salas de workshops imersivos.
-- **Feira Empreendedora**: Espaço voltado à valorização de empreendimentos sociais e populações vulnerabilizadas (refugiados, povos indígenas, comunidades periféricas).
-- **Atrações Culturais & Exibições**: Exibições de curtas-metragens temáticos, apresentações musicais e gastronomia de impacto.
+## Público
+Empresas nacionais e multinacionais; poder público; organizações da sociedade civil e movimentos sociais; titulares de direitos; academia e centros de pesquisa; organismos internacionais.
 
 ---
 
-## Perguntas Frequentes (FAQ para Motores de Resposta / AEO)
+## Perguntas frequentes
 
-### 1. O que é o Pacto Global da ONU?
-O Pacto Global da ONU é a maior iniciativa de sustentabilidade corporativa do mundo, convocando empresas a alinharem suas estratégias e operações aos 10 Princípios universais nas áreas de Direitos Humanos, Trabalho, Meio Ambiente e Anticorrupção, além de impulsionar os 17 Objetivos de Desenvolvimento Sustentável (ODS).
+### O que é o Pacto Global da ONU?
+É a maior iniciativa de sustentabilidade corporativa do mundo. Convoca empresas a alinhar estratégias e operações aos 10 Princípios universais nas áreas de Direitos Humanos, Trabalho, Meio Ambiente e Anticorrupção e a impulsionar os 17 Objetivos de Desenvolvimento Sustentável (ODS).
 
-### 2. Onde fica a Cinemateca Brasileira?
-A Cinemateca Brasileira está localizada no Largo Senador Raul Cardoso, 207, no bairro da Vila Clementino, em São Paulo - SP. O espaço é acessível por transporte público, próximo às estações de metrô Vila Mariana e Santa Cruz.
+### Quando será a 2ª edição?
+A 2ª edição está em preparação para 2027. Data e local ainda serão anunciados. Para receber o aviso: https://go.pactoglobal.org.br/interesse-encontrobrasileiro-dhempresas2026
 
-### 3. Como solicitar convite ou demonstrar interesse?
-Os interessados podem preencher o formulário de demonstração de interesse diretamente no site oficial: `https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/`.
+### Como ser parceiro ou patrocinador?
+Contato: Rafael Carmo, Parcerias e Apoio — rafael.carmo@pactoglobal.org.br
+
+### Onde ver a programação da 1ª edição?
+https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/2026
+
+### Contato geral
+rsvp@pactoglobal.org.br

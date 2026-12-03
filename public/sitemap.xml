@@ -3,12 +3,28 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/</loc>
-    <lastmod>2026-07-20</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/identity/kv.png</image:loc>
-      <image:title>I Encontro Brasileiro de Direitos Humanos e Empresas 2026</image:title>
+      <image:title>Encontro Brasileiro de Direitos Humanos e Empresas</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/edicoes</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/2026</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/identity/kv.png</image:loc>
+      <image:title>I Encontro Brasileiro de Direitos Humanos e Empresas (2026) — Pluralidade que Constrói</image:title>
     </image:image>
   </url>
 </urlset>

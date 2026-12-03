@@ -146,7 +146,7 @@ const REGIONS: Region[] = [
     label: "Fórum Global da ONU",
     city: "Genebra, Suíça",
     tag: "Conexão Internacional",
-    note: "O maior encontro mundial sobre Empresas e Direitos Humanos na sede das Nações Unidas, onde as contribuições brasileiras serão compartilhadas globalmente.",
+    note: "O maior encontro mundial sobre Empresas e Direitos Humanos, na sede das Nações Unidas: o horizonte internacional para o qual a jornada brasileira se propõe a levar contribuições.",
     photos: [forumGlobalImg, forumGlobal2Img, forumGlobal3Img, forumGlobal4Img],
   },
 ];
@@ -274,7 +274,7 @@ export function Dialogues() {
   );
 
   return (
-    <section id="dialogos" className="relative overflow-hidden py-20 lg:py-28" style={{ backgroundColor: "#0C2540" }}>
+    <section id="dialogos" aria-labelledby="dialogos-title" className="dhe-on-dark relative overflow-hidden py-20 lg:py-28" style={{ backgroundColor: "#0C2540" }}>
       {/* Atmosfera */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -bottom-40 -left-40 w-[520px] h-[520px] bg-dhe-magenta/10 rounded-full blur-3xl" />
@@ -293,12 +293,12 @@ export function Dialogues() {
           transition={{ type: "spring", stiffness: 60, damping: 15 }}
         >
           <p className="dhe-section-label">
-            Nossa Trajetória
+            Diálogos que antecederam o Encontro
           </p>
           <div className="dhe-stripe-divider">
             <span /><span /><span /><span />
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black leading-[1.05] max-w-3xl mb-8" style={{ color: "#FFFFFF" }}>
+          <h2 id="dialogos-title" className="text-3xl sm:text-4xl lg:text-5xl font-display font-black leading-[1.05] max-w-3xl mb-8" style={{ color: "#FFFFFF" }}>
             Nossa Trajetória e<br className="hidden sm:block" /> Conexão Internacional
           </h2>
 

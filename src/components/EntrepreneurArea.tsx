@@ -177,7 +177,7 @@ export function EntrepreneurArea() {
   };
 
   return (
-    <section id="empreendedores" className="dhe-section-light relative overflow-hidden bg-[#FAF9F6] border-t border-[#D8D4C7]/55 py-20 lg:py-24">
+    <section id="empreendedores" aria-labelledby="empreendedores-title" className="dhe-section-light relative overflow-hidden bg-[#FAF9F6] border-t border-[#D8D4C7]/55 py-20 lg:py-24">
       {/* Background Graphic elements */}
       <div className="absolute inset-y-0 left-0 w-1/4 opacity-[0.03] pointer-events-none hidden lg:block"
         style={{ backgroundImage: 'url("/identity/kv-sem-fundo.png")', backgroundSize: "contain", backgroundRepeat: "no-repeat", backgroundPosition: "left center" }} />
@@ -200,11 +200,11 @@ export function EntrepreneurArea() {
               <span style={{ backgroundColor: "#E05A3A" }} />
             </div>
             
-            <h2 className="text-3xl sm:text-4xl font-display font-black text-dhe-navy mb-4">
-              Conheça os empreendedores de Impacto
+            <h2 id="empreendedores-title" className="text-3xl sm:text-4xl font-display font-black text-dhe-navy mb-4">
+              Empreendedores de impacto da 1ª edição
             </h2>
             <p className="text-base text-dhe-text-muted leading-relaxed">
-              A Área de Empreendedores reúne 7 iniciativas que transformam propósito em impacto, apresentando produtos e negócios comprometidos com a inclusão e o desenvolvimento sustentável. Conheça cada empreendimento, inspire-se com suas histórias e apoie quem gera valor social por meio do empreendedorismo.
+              Na 1ª edição, a Área de Empreendedores reuniu {INITIATIVES.length} iniciativas que transformam propósito em impacto, com produtos e negócios comprometidos com a inclusão e o desenvolvimento sustentável. Conheça cada empreendimento e apoie quem gera valor social por meio do empreendedorismo.
             </p>
           </motion.div>
           
