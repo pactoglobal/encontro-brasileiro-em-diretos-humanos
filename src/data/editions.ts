@@ -148,13 +148,15 @@ export const EDITIONS: Edition[] = [
     status: "realizada",
     summary:
       "A primeira edição reuniu empresas, sociedade civil, poder público, academia, organismos internacionais e titulares de direitos na Cinemateca Brasileira para debater conduta empresarial responsável a partir do tema Pluralidade que Constrói.",
-    // Somente números contados a partir da programação publicada (data/agenda.ts).
-    // Público presente e número de empresas: aguardando dado oficial da comunicação.
+    // Números da programação são calculados em data/agenda.ts.
+    // Público presentes: "669 pessoas presentes" (relatório pós-evento, slide 15 e base
+    // do NPS). O "público de 500" do material prévio era estimativa e não entra.
     numbers: [
       { value: AGENDA_STATS.sessions, label: "sessões de conteúdo", source: "data/agenda.ts — abertura, painéis, rodas e bate-papo" },
       { value: AGENDA_STATS.people, label: "pessoas na programação", source: "data/agenda.ts — palestrantes e mediação, sem repetição" },
       { value: AGENDA_STATS.panels, label: "painéis", source: "data/agenda.ts — itens do tipo painel" },
       { value: AGENDA_STATS.roundtables, label: "rodas de conversa", source: "data/agenda.ts — itens do tipo roda" },
+      { value: 669, label: "pessoas presentes", source: "Relatório pós-evento DH&E 2026 (slide 15: pessoas presentes)" },
     ],
     highlights: SESSION_THEMES,
     gallery: null, // TODO(comunicação): fotos oficiais do Encontro de 04/08/2026

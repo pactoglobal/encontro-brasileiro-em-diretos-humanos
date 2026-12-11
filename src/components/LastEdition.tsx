@@ -8,9 +8,14 @@ const NUMBER_COLORS = ["#E8187A", "#84E079", "#FF9E85", "#38BDF8"];
 
 function EditionNumbers({ numbers }: { numbers: NonNullable<Edition["numbers"]> }) {
   return (
-    <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-3xl overflow-hidden border border-white/10 bg-white/10">
+    <dl className="grid grid-cols-2 lg:grid-cols-5 gap-px rounded-3xl overflow-hidden border border-white/10 bg-white/10">
       {numbers.map((item, i) => (
-        <div key={item.label} className="bg-[#0C2540] p-6 sm:p-7 flex flex-col-reverse gap-2">
+        <div
+          key={item.label}
+          className={`bg-[#0C2540] p-6 sm:p-7 flex flex-col-reverse gap-2 ${
+            numbers.length % 2 === 1 && i === numbers.length - 1 ? "col-span-2 lg:col-span-1" : ""
+          }`}
+        >
           <dt className="text-[11px] font-black uppercase tracking-wider text-white/75 leading-tight">{item.label}</dt>
           <dd
             className="font-display font-black leading-none tabular-nums"
@@ -126,7 +131,7 @@ export function LastEdition({ edition = LATEST_EDITION }: { edition?: Edition })
           <div>
             <h3 className="sr-only">A {edition.ordinal} em números</h3>
             <EditionNumbers numbers={edition.numbers} />
-            <p className="mt-3 text-xs text-white/60">Números contados a partir da programação oficial publicada.</p>
+            <p className="mt-3 text-xs text-white/60">Números da programação contados a partir da agenda publicada; público segundo o relatório pós-evento.</p>
           </div>
         )}
 
