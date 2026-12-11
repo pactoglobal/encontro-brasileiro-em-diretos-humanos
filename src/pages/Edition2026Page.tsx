@@ -1,5 +1,7 @@
 import { EditionHero } from "../components/EditionHero";
+import { LastEdition } from "../components/LastEdition";
 import { Speakers } from "../components/Speakers";
+import { Sponsorship } from "../components/Sponsorship";
 import { EntrepreneurArea } from "../components/EntrepreneurArea";
 import { Attractions } from "../components/Attractions";
 import { Dialogues } from "../components/Dialogues";
@@ -22,12 +24,14 @@ export function Edition2026Page() {
   return (
     <>
       <EditionHero edition={EDITION} />
+      <LastEdition edition={EDITION} />
       <Speakers />
       <EntrepreneurArea />
       <Attractions />
       <Dialogues />
       <Venue />
       <Organizers variant="edition" />
+      <Sponsorship />
       <NextEditionCta />
     </>
   );

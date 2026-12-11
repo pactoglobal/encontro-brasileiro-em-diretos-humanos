@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Calendar, Clock, MapPin } from "lucide-react";
 import { Link } from "../router";
+import { MemoryVideo } from "./MemoryVideo";
 import { AUDIENCE_SECTORS, LATEST_EDITION, type Edition } from "../data/editions";
 import { SectionHeader } from "./ui/SectionHeader";
 
@@ -26,25 +27,6 @@ function EditionNumbers({ numbers }: { numbers: NonNullable<Edition["numbers"]> 
         </div>
       ))}
     </dl>
-  );
-}
-
-function MemoryVideo({ video }: { video: NonNullable<Edition["memoryVideo"]> }) {
-  return (
-    <figure className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
-      <div className="relative aspect-video bg-black">
-        <iframe
-          className="absolute inset-0 w-full h-full"
-          src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
-          title={video.title}
-          loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
-      </div>
-      <figcaption className="px-5 py-3 text-xs font-bold text-white/80 bg-white/[0.04]">{video.title}</figcaption>
-    </figure>
   );
 }
 
@@ -150,7 +132,7 @@ export function LastEdition({ edition = LATEST_EDITION }: { edition?: Edition })
           </div>
         )}
 
-        {edition.memoryVideo && <MemoryVideo video={edition.memoryVideo} />}
+        <MemoryVideo video={edition.memoryVideo} ordinal={edition.ordinal} />
 
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
