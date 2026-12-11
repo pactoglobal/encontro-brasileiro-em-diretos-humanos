@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Calendar, Clock, MapPin } from "lucide-react";
+import { Calendar, Clock, MapPin } from "lucide-react";
 import { Link } from "../router";
 import { AUDIENCE_SECTORS, LATEST_EDITION, type Edition } from "../data/editions";
 import { SectionHeader } from "./ui/SectionHeader";
@@ -153,10 +153,6 @@ export function LastEdition({ edition = LATEST_EDITION }: { edition?: Edition })
         {edition.memoryVideo && <MemoryVideo video={edition.memoryVideo} />}
 
         <div className="flex flex-col sm:flex-row gap-3">
-          <Link to={`${edition.path}#programacao`} className="dhe-btn-primary min-h-11">
-            Ver programação completa
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
           <Link
             to={`${edition.path}#palestrantes`}
             className="inline-flex items-center justify-center gap-2 min-h-11 whitespace-nowrap px-6 sm:px-8 py-3.5 rounded-full border border-white/30 text-white text-xs font-bold uppercase tracking-[0.1em] transition-colors hover:bg-white/10"

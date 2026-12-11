@@ -8,7 +8,7 @@ import { EDITIONS, EVENT_BRAND, ORGANIZER } from "../data/editions";
 export function EditionsPage() {
   useDocumentMeta({
     title: `Edições | ${EVENT_BRAND}`,
-    description: `Acervo do ${EVENT_BRAND}, organizado pelo ${ORGANIZER}: programação, palestrantes e registros de cada edição, e o que vem na próxima.`,
+    description: `Acervo do ${EVENT_BRAND}, organizado pelo ${ORGANIZER}: palestrantes, números e registros de cada edição, e o que vem na próxima.`,
     path: "/edicoes",
   });
 
@@ -31,7 +31,7 @@ export function EditionsPage() {
           </h1>
           <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl">
             {EDITIONS.length === 1 ? "Uma edição realizada" : `${EDITIONS.length} edições realizadas`} e a próxima em
-            preparação. Cada página de edição guarda a programação, os palestrantes e os registros daquele ano.
+            preparação. Cada página de edição guarda os palestrantes, os números e os registros daquele ano.
           </p>
         </div>
       </section>

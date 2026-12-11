@@ -75,9 +75,9 @@ export const FAQ_ITEMS: FaqItem[] = [
     link: { label: "Ver como ser parceiro", href: "/#seja-parceiro", external: false },
   },
   {
-    id: "programacao-1a-edicao",
-    question: `Onde vejo a programação e os palestrantes da ${LATEST_EDITION.ordinal}?`,
-    answer: `A página da ${LATEST_EDITION.ordinal} (${LATEST_EDITION.date}, ${LATEST_EDITION.venue.name}) reúne a programação completa por sala, os palestrantes, a Área Empreendedora e os Diálogos que antecederam o Encontro.`,
+    id: "palestrantes-1a-edicao",
+    question: `Onde vejo os palestrantes e os registros da ${LATEST_EDITION.ordinal}?`,
+    answer: `A página da ${LATEST_EDITION.ordinal} (${LATEST_EDITION.date}, ${LATEST_EDITION.venue.name}) reúne os palestrantes, a Área Empreendedora, os Diálogos que antecederam o Encontro e os números do evento.`,
     link: { label: `Abrir a página da ${LATEST_EDITION.ordinal}`, href: LATEST_EDITION.path, external: false },
   },
   {

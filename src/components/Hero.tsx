@@ -146,7 +146,7 @@ export function Hero() {
                 </li>
               </ul>
               <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-dhe-magenta">
-                Ver programação e palestrantes
+                Ver a 1ª edição e palestrantes
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </span>
             </div>

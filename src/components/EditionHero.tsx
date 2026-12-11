@@ -6,7 +6,6 @@ import { Breadcrumb } from "./ui/Breadcrumb";
 
 /** Atalhos para as seções de acervo da página da edição. */
 const SECTION_LINKS = [
-  { id: "programacao", label: "Programação" },
   { id: "palestrantes", label: "Palestrantes" },
   { id: "empreendedores", label: "Empreendedores" },
   { id: "dialogos", label: "Diálogos" },

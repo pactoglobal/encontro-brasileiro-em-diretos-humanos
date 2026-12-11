@@ -1,5 +1,4 @@
 import { EditionHero } from "../components/EditionHero";
-import { Agenda } from "../components/Agenda";
 import { Speakers } from "../components/Speakers";
 import { EntrepreneurArea } from "../components/EntrepreneurArea";
 import { Attractions } from "../components/Attractions";
@@ -16,14 +15,13 @@ const EDITION = findEdition("2026") ?? LATEST_EDITION;
 export function Edition2026Page() {
   useDocumentMeta({
     title: `${EDITION.fullName} (${EDITION.year}) · ${EDITION.theme} | ${ORGANIZER}`,
-    description: `${EDITION.fullName}: ${EDITION.date}, ${EDITION.venue.name}, ${EDITION.venue.city}. Programação completa, palestrantes, Área Empreendedora e os Diálogos que antecederam o Encontro.`,
+    description: `${EDITION.fullName}: ${EDITION.date}, ${EDITION.venue.name}, ${EDITION.venue.city}. Palestrantes, Área Empreendedora e os Diálogos que antecederam o Encontro.`,
     path: EDITION.path,
   });
 
   return (
     <>
       <EditionHero edition={EDITION} />
-      <Agenda />
       <Speakers />
       <EntrepreneurArea />
       <Attractions />

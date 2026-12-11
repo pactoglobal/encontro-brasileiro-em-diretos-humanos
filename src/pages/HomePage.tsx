@@ -21,7 +21,7 @@ import { EVENT_BRAND, NEXT_EDITION, ORGANIZER } from "../data/editions";
 export function HomePage() {
   useDocumentMeta({
     title: `${EVENT_BRAND} | ${ORGANIZER}`,
-    description: `Encontro nacional multiator sobre Empresas e Direitos Humanos, organizado pelo ${ORGANIZER}. A ${NEXT_EDITION.ordinal} está em preparação para ${NEXT_EDITION.year}. Reviva a 1ª edição: programação, palestrantes e parceiros.`,
+    description: `Encontro nacional multiator sobre Empresas e Direitos Humanos, organizado pelo ${ORGANIZER}. A ${NEXT_EDITION.ordinal} está em preparação para ${NEXT_EDITION.year}. Reviva a 1ª edição: palestrantes, números e parceiros.`,
     path: "/",
   });
 
