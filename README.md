@@ -1,8 +1,12 @@
-# I Encontro Brasileiro de Direitos Humanos e Empresas
+# Encontro Brasileiro de Direitos Humanos e Empresas
 
-**"Pluralidade que Constrói"** — 04 de agosto de 2026 · Cinemateca Brasileira, São Paulo
+Site oficial perene do Encontro, com acervo de edições. Organização: Pacto Global da ONU – Rede Brasil.
 
-Landing page oficial do I Fórum Brasileiro DH&E — evento gratuito organizado pela ADHE e Pacto Global — Rede Brasil.
+- `/` — home perene (estrutura canônica dos sites de evento)
+- `/edicoes` — acervo de edições
+- `/2026` — 1ª edição, "Pluralidade que Constrói" (04/08/2026, Cinemateca Brasileira)
+
+Dados de edição: `src/data/editions.ts`. Operação do ciclo de edições: [`docs/RUNBOOK-EDICOES.md`](docs/RUNBOOK-EDICOES.md).
 
 ---
 

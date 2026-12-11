@@ -59,7 +59,7 @@ const GREEN = "#4A8C3F";
 const CORAL = "#E05A3A";
 const BLUE = "#38BDF8";
 
-// Palestrantes confirmados via formulário oficial (planilha de confirmação).
+// Palestrantes da 1ª edição (fonte: formulário oficial / planilha de confirmação).
 const CONFIRMADOS: Confirmado[] = [
   { name: "Guilherme Xavier", role: "Diretor Executivo", org: "Pacto Global da ONU — Rede Brasil", photo: guilherme, accent: MAGENTA },
   { name: "Jandyra Uehara", role: "Secretária de Políticas Sociais e Direitos Humanos", org: "CUT Nacional", photo: jandyra, accent: GREEN },
@@ -138,11 +138,11 @@ function ConfirmadoCard({ person, index }: { person: Confirmado; index: number }
       <div className="relative z-10 h-full flex flex-col justify-between p-5">
         <div>
           <span
-            className="inline-flex items-center gap-1.5 text-[8px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-full dhe-glass"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[8px] font-black uppercase tracking-[0.2em] px-2.5 py-1 rounded-full dhe-glass"
             style={{ color: "#fff", backgroundColor: `${person.accent}59`, border: `1px solid ${person.accent}80` }}
           >
             <span className="w-1 h-1 rounded-full" style={{ background: "#fff" }} />
-            Confirmado
+            1ª edição
           </span>
         </div>
 
@@ -156,7 +156,7 @@ function ConfirmadoCard({ person, index }: { person: Confirmado; index: number }
           <p className="text-[11px] text-white/85 leading-snug">{person.org}</p>
           <div className="mt-3.5 pt-3 border-t border-white/10 flex items-center justify-between">
             <span className="text-[8px] font-black uppercase tracking-widest text-white/85">04 AGO 2026</span>
-            <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: person.accent }} />
+            <div className="w-1.5 h-1.5 rounded-full" style={{ background: person.accent }} />
           </div>
         </div>
       </div>
@@ -184,7 +184,7 @@ export function Attractions() {
   }, []);
 
   return (
-    <section id="atracoes" className="dhe-section-light relative overflow-hidden">
+    <section id="atracoes" aria-labelledby="atracoes-title" className="dhe-section-light relative overflow-hidden">
       {/* Background decorativo */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-dhe-magenta/5 rounded-full blur-3xl" />
@@ -200,15 +200,15 @@ export function Attractions() {
           className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-6"
         >
           <div>
-            <p className="dhe-section-label">Palestrantes Confirmados</p>
+            <p className="dhe-section-label">Na programação</p>
             <div className="dhe-stripe-divider">
               <span /><span /><span /><span />
             </div>
-            <h2 className="text-3xl sm:text-4xl font-display font-black text-dhe-navy">
-              Quem já confirmou presença
+            <h2 id="atracoes-title" className="text-3xl sm:text-4xl font-display font-black text-dhe-navy">
+              Quem integrou a programação
             </h2>
             <p className="text-base text-dhe-text-muted mt-2 max-w-lg">
-              Lideranças do setor privado, poder público, sociedade civil, organismos internacionais e titulares de direitos que sobem ao palco em 04 de agosto.
+              Lideranças do setor privado, poder público, sociedade civil, organismos internacionais e titulares de direitos que integraram a programação de 04 de agosto de 2026.
             </p>
           </div>
 

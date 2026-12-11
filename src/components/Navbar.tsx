@@ -1,93 +1,136 @@
-import { useState, useEffect, useCallback } from "react";
-import { Menu, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link, matchRoute, usePath } from "../router";
+import { LATEST_EDITION, nextEditionCta } from "../data/editions";
+import { HAS_GALLERY } from "../data/gallery";
+import { HAS_SOCIAL } from "../data/social";
 
-// Ordem alinhada ao DOM real em App.tsx (Sobre → Programação → Palestrantes → Local → Atrações → Organizadores → Contato)
-const NAV_LINKS = [
-  { id: "programacao", href: "#/programacao", label: "Programação" },
-  { id: "palestrantes", href: "#/palestrantes", label: "Palestrantes" },
-  { id: "empreendedores", href: "#/empreendedores", label: "Empreendedores" },
-  { id: "local", href: "#/local", label: "Local" },
-  { id: "atracoes", href: "#/atracoes", label: "Atrações" },
-  { id: "contato", href: "#/contato", label: "Contato" },
+interface NavItem {
+  label: string;
+  /** Destino (rota + âncora). */
+  to: string;
+  /** Seções que acendem este item quando estão no topo da tela. */
+  sections: string[];
+}
+
+// Ordem = estrutura canônica da home (ler da esquerda para a direita = rolar a página).
+const HOME_ITEMS: NavItem[] = [
+  { label: "O Encontro", to: "/#sobre", sections: ["sobre", "o-que-entrega"] },
+  { label: "1ª edição", to: "/#primeira-edicao", sections: ["primeira-edicao", "quem-passou"] },
+  { label: "Contexto", to: "/#contexto", sections: ["contexto"] },
+  { label: "Pacto Global", to: "/#pacto-global", sections: ["pacto-global", "realizacao"] },
+  ...(HAS_GALLERY ? [{ label: "Galeria", to: "/#galeria", sections: ["galeria"] }] : []),
+  ...(HAS_SOCIAL ? [{ label: "Redes", to: "/#redes", sections: ["redes"] }] : []),
+  { label: "FAQ", to: "/#faq", sections: ["faq"] },
+  { label: "Seja parceiro", to: "/#seja-parceiro", sections: ["seja-parceiro"] },
 ];
 
-const SECTIONS = NAV_LINKS.map((link) => link.id);
+const EDITION_ITEMS: NavItem[] = [
+  { label: "Palestrantes", to: `${LATEST_EDITION.path}#atracoes`, sections: ["atracoes"] },
+  { label: "Empreendedores", to: `${LATEST_EDITION.path}#empreendedores`, sections: ["empreendedores"] },
+  { label: "Diálogos", to: `${LATEST_EDITION.path}#dialogos`, sections: ["dialogos"] },
+  { label: "Local", to: `${LATEST_EDITION.path}#local`, sections: ["local"] },
+  { label: "Parceiros", to: `${LATEST_EDITION.path}#organizadores`, sections: ["organizadores"] },
+];
 
-const INTEREST_URL = "https://go.pactoglobal.org.br/interesse-encontrobrasileiro-dhempresas2026";
+const ACTIVE_OFFSET = 140;
+const SCROLLED_AT = 60;
 
-export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
+function useActiveSection(items: NavItem[]): string | null {
+  const [active, setActive] = useState<string | null>(null);
 
-  const handleScroll = useCallback(() => {
-    // Threshold set to 60px for a more natural activation point
-    const currentScroll = window.scrollY;
-    setScrolled(currentScroll > 60);
-
-    // Track active section based on proximity to viewport top
-    for (const id of [...SECTIONS].reverse()) {
-      const el = document.getElementById(id);
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        // If element top is close to header height (120px)
-        if (rect.top <= 140) {
-          setActiveSection(id);
-          history.replaceState(null, "", `#/${id}`);
+  useEffect(() => {
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      for (const item of [...items].reverse()) {
+        const hit = item.sections.some((id) => {
+          const el = document.getElementById(id);
+          return el ? el.getBoundingClientRect().top <= ACTIVE_OFFSET : false;
+        });
+        if (hit) {
+          setActive(item.to);
           return;
         }
       }
-    }
+      setActive(null);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [items]);
 
-    // Fallback to hero/top
-    if (currentScroll < 100) {
-      setActiveSection("hero");
-      history.replaceState(null, "", window.location.pathname);
-    }
-  }, []);
+  return active;
+}
+
+export function Navbar() {
+  const route = matchRoute(usePath()) ?? "/";
+  const isEdition = route === LATEST_EDITION.path;
+  const items = isEdition ? EDITION_ITEMS : HOME_ITEMS;
+  const cta = nextEditionCta();
+
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const active = useActiveSection(items);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    // Delay listener slightly to let hash scrolling complete first
-    const timeout = setTimeout(handleScroll, 800);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      clearTimeout(timeout);
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [handleScroll]);
+    const onScroll = () => setScrolled(window.scrollY > SCROLLED_AT);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const scrollTo = useCallback((id: string) => {
+  // Fecha o menu ao trocar de rota.
+  useEffect(() => setMenuOpen(false), [route]);
+
+  const closeMenu = useCallback((restoreFocus = false) => {
     setMenuOpen(false);
-    const el = document.getElementById(id);
-    if (!el) return;
+    if (restoreFocus) menuButtonRef.current?.focus();
+  }, []);
 
-    const offset = scrolled ? 90 : 110;
-    const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+  // Menu mobile: Esc fecha, foco vai para o 1º link, rolagem do fundo travada.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenu(true);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    firstLinkRef.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen, closeMenu]);
 
-    history.pushState(null, "", `#/${id}`);
-    window.scrollTo({ top, behavior: "smooth" });
-    setActiveSection(id);
-  }, [scrolled]);
+  const linkColor = (isActive: boolean) =>
+    isActive ? (scrolled ? "#B0105C" : "#FFFFFF") : scrolled ? "rgba(28,35,41,0.78)" : "rgba(255,255,255,0.82)";
 
   return (
     <>
+      <a href="#conteudo" className="dhe-skip-link">Pular para o conteúdo</a>
       <motion.header
         className="fixed top-0 inset-x-0 z-50 pointer-events-none"
-        animate={{
-          y: 0,
-          paddingTop: scrolled ? "12px" : "24px",
-        }}
+        animate={{ paddingTop: scrolled ? "12px" : "24px" }}
         transition={{ type: "spring", stiffness: 180, damping: 24 }}
       >
-        <nav className="dhe-container" aria-label="Navegação principal">
+        <nav className={`dhe-container ${scrolled ? "" : "dhe-on-dark"}`} aria-label="Navegação principal">
           <motion.div
-            className="pointer-events-auto flex items-center justify-between mx-auto"
+            className="pointer-events-auto flex items-center justify-between gap-4 mx-auto"
             animate={{
-              maxWidth: scrolled ? "1040px" : "1180px",
-              padding: scrolled ? "10px 20px" : "14px 28px",
+              maxWidth: scrolled ? "1120px" : "1240px",
+              padding: scrolled ? "8px 16px" : "12px 24px",
               borderRadius: scrolled ? "24px" : "9999px",
-              backgroundColor: scrolled ? "rgba(241, 239, 234, 0.94)" : "rgba(255, 255, 255, 0.05)",
+              backgroundColor: scrolled ? "rgba(241, 239, 234, 0.95)" : "rgba(255, 255, 255, 0.05)",
               borderColor: scrolled ? "rgba(216, 212, 199, 0.8)" : "rgba(255, 255, 255, 0.1)",
               boxShadow: scrolled ? "0 10px 40px rgba(12, 37, 64, 0.06)" : "0 8px 32px rgba(0, 0, 0, 0.08)",
             }}
@@ -99,116 +142,89 @@ export function Navbar() {
               borderStyle: "solid",
             }}
           >
-            {/* Logo */}
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="shrink-0 cursor-pointer flex items-center focus:outline-none"
-            >
-              <motion.img
-                src="/identity/logo-evento.png"
-                alt="Encontro DH&E Brasil 2026"
-                width={625}
-                height={429}
-                className="w-auto object-contain transition-all duration-300"
-                style={{
-                  height: scrolled ? "30px" : "33px",
-                  filter: scrolled ? "none" : "brightness(0) invert(1)",
-                }}
-              />
-            </button>
+            {/* Logo + contexto da edição */}
+            <div className="flex items-center gap-3 min-w-0">
+              <Link to="/" className="shrink-0 flex items-center min-h-11" aria-label="Encontro Brasileiro de Direitos Humanos e Empresas — início">
+                <img
+                  src="/identity/logo-evento.png"
+                  alt=""
+                  width={625}
+                  height={429}
+                  className="w-auto object-contain transition-all duration-300"
+                  style={{ height: scrolled ? "30px" : "33px", filter: scrolled ? "none" : "brightness(0) invert(1)" }}
+                />
+              </Link>
+              {isEdition && (
+                <Link
+                  to="/edicoes"
+                  className="hidden sm:inline-flex items-center min-h-9 px-3 whitespace-nowrap rounded-full text-[10px] font-extrabold uppercase tracking-[0.12em] border transition-colors"
+                  style={{
+                    color: scrolled ? "#0C2540" : "#FFFFFF",
+                    borderColor: scrolled ? "rgba(12,37,64,0.2)" : "rgba(255,255,255,0.3)",
+                  }}
+                >
+                  {LATEST_EDITION.ordinal} · {LATEST_EDITION.year}
+                </Link>
+              )}
+            </div>
 
-            {/* Desktop Navigation Links */}
-            <ul className="hidden lg:flex items-center gap-1.5">
-              {NAV_LINKS.map(({ id, label }) => {
-                const isActive = activeSection === id;
+            {/* Links (desktop) */}
+            <ul className="hidden xl:flex items-center gap-0.5">
+              {items.map((item) => {
+                const isActive = active === item.to;
                 return (
-                  <li key={id} className="relative">
-                    <button
-                      onClick={() => scrollTo(id)}
-                      className="px-3.5 py-2 rounded-full text-[10px] font-sans font-extrabold uppercase tracking-[0.12em] transition-all duration-300 relative focus:outline-none cursor-pointer"
-                      style={{
-                        color: isActive
-                          ? (scrolled ? "#E8187A" : "#FFFFFF")
-                          : (scrolled ? "rgba(28,35,41,0.6)" : "rgba(255,255,255,0.65)"),
-                      }}
-                      onMouseEnter={(e) => {
-                        if (!isActive) {
-                          e.currentTarget.style.color = scrolled ? "#0C2540" : "#FFFFFF";
-                        }
-                      }}
-                      onMouseLeave={(e) => {
-                        if (!isActive) {
-                          e.currentTarget.style.color = scrolled
-                            ? "rgba(28,35,41,0.6)"
-                            : "rgba(255,255,255,0.65)";
-                        }
-                      }}
+                  <li key={item.to} className="relative">
+                    <Link
+                      to={item.to}
+                      aria-current={isActive ? "location" : undefined}
+                      className="relative inline-flex items-center min-h-11 px-2.5 2xl:px-3 whitespace-nowrap rounded-full text-[10px] font-sans font-extrabold uppercase tracking-[0.12em] transition-colors duration-300 hover:opacity-100"
+                      style={{ color: linkColor(isActive) }}
                     >
-                      {label}
-                      {/* Active Indicator Sliding Highlight (layoutId) */}
+                      {item.label}
                       {isActive && (
                         <motion.span
                           layoutId="activeUnderline"
-                          className="absolute bottom-0 left-3.5 right-3.5 h-0.5 rounded-full"
-                          style={{
-                            backgroundColor: scrolled ? "#E8187A" : "#FFFFFF",
-                          }}
+                          className="absolute bottom-1.5 left-3 right-3 h-0.5 rounded-full"
+                          style={{ backgroundColor: scrolled ? "#E8187A" : "#FFFFFF" }}
                           transition={{ type: "spring", stiffness: 300, damping: 25 }}
                         />
                       )}
-                    </button>
+                    </Link>
                   </li>
                 );
               })}
             </ul>
 
-            {/* CTA Button */}
-            <a
-              href={INTEREST_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center justify-center text-[10px] font-sans font-extrabold uppercase tracking-[0.12em] rounded-full transition-all duration-300 cursor-pointer focus:outline-none hover:shadow-lg hover:scale-105"
-              style={{
-                padding: scrolled ? "10px 22px" : "12px 26px",
-                background: scrolled ? "#E8187A" : "#FFFFFF",
-                color: scrolled ? "#FFFFFF" : "#0C2540",
-                boxShadow: scrolled ? "0 4px 14px rgba(232,24,122,0.25)" : "0 4px 14px rgba(255,255,255,0.15)",
-                textDecoration: "none",
-              }}
-            >
-              Tenho interesse
-            </a>
-
-            {/* Mobile: CTA + Hamburger */}
-            <div className="lg:hidden flex items-center gap-2">
-              {/* CTA Mobile */}
+            <div className="flex items-center gap-2 shrink-0">
+              {/* CTA da fase */}
               <a
-                href={INTEREST_URL}
+                href={cta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center text-[9px] font-sans font-extrabold uppercase tracking-[0.1em] rounded-full transition-all duration-300 cursor-pointer focus:outline-none"
+                className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 sm:px-5 whitespace-nowrap text-[10px] font-sans font-extrabold uppercase tracking-[0.1em] rounded-full transition-all duration-300 hover:shadow-lg"
                 style={{
-                  padding: "8px 14px",
-                  background: scrolled ? "#E8187A" : "#FFFFFF",
+                  background: scrolled ? "#C8115F" : "#FFFFFF",
                   color: scrolled ? "#FFFFFF" : "#0C2540",
-                  boxShadow: scrolled
-                    ? "0 4px 14px rgba(232,24,122,0.25)"
-                    : "0 4px 14px rgba(255,255,255,0.15)",
-                  textDecoration: "none",
+                  boxShadow: scrolled ? "0 4px 14px rgba(232,24,122,0.25)" : "0 4px 14px rgba(255,255,255,0.15)",
                 }}
               >
-                Tenho interesse
+                {cta.label}
+                <ArrowUpRight className="w-3.5 h-3.5 hidden sm:block" aria-hidden="true" />
+                <span className="sr-only">(abre em nova aba)</span>
               </a>
 
-              {/* Hamburger */}
+              {/* Hambúrguer (abaixo de xl) */}
               <button
+                ref={menuButtonRef}
                 type="button"
-                className="flex items-center justify-center w-11 h-11 rounded-full cursor-pointer transition-all duration-300 focus:outline-none"
+                className="xl:hidden flex items-center justify-center w-11 h-11 rounded-full cursor-pointer transition-colors duration-300"
                 style={{
                   background: scrolled ? "rgba(12,37,64,0.06)" : "rgba(255,255,255,0.12)",
                   color: scrolled ? "#0C2540" : "#FFFFFF",
                 }}
                 onClick={() => setMenuOpen((v) => !v)}
+                aria-expanded={menuOpen}
+                aria-controls="menu-mobile"
                 aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
               >
                 {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -218,63 +234,57 @@ export function Navbar() {
         </nav>
       </motion.header>
 
-      {/* Mobile Fullscreen Navigation Overlay */}
+      {/* Menu mobile em tela cheia */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             key="mobile-menu"
+            id="menu-mobile"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 lg:hidden"
+            className="dhe-on-dark fixed inset-0 z-40 xl:hidden"
           >
-            {/* Backdrop */}
-            <div className="absolute inset-0 bg-[#0C2540]/80 backdrop-blur-2xl" />
-
-            {/* Content */}
-            <div className="relative z-10 flex flex-col items-center justify-center h-full px-8">
-              <motion.ul
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-                className="flex flex-col items-center gap-1 mb-10 w-full max-w-xs"
-              >
-                {NAV_LINKS.map(({ id, label }, i) => {
-                  const isActive = activeSection === id;
-                  return (
-                    <li key={id} className="w-full text-center">
-                      <motion.button
-                        onClick={() => scrollTo(id)}
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.1 + i * 0.04 }}
-                        className="w-full py-4 text-base font-display font-black uppercase tracking-widest transition-colors focus:outline-none cursor-pointer"
-                        style={{
-                          color: isActive ? "#E8187A" : "rgba(255, 255, 255, 0.75)",
-                        }}
-                      >
-                        {label}
-                      </motion.button>
-                    </li>
-                  );
-                })}
-              </motion.ul>
-
-              <motion.a
-                href={INTEREST_URL}
+            <div className="absolute inset-0 bg-[#0C2540]/92 backdrop-blur-2xl" onClick={() => closeMenu()} aria-hidden="true" />
+            <nav aria-label="Menu" className="relative z-10 flex flex-col items-center justify-center h-full px-8 overflow-y-auto py-24">
+              {isEdition && (
+                <p className="text-[11px] font-black uppercase tracking-[0.2em] text-dhe-magenta-light mb-4">
+                  {LATEST_EDITION.ordinal} · {LATEST_EDITION.year}
+                </p>
+              )}
+              <ul className="flex flex-col items-center gap-1 mb-8 w-full max-w-xs">
+                {items.map((item, i) => (
+                  <li key={item.to} className="w-full text-center">
+                    <Link
+                      ref={i === 0 ? firstLinkRef : undefined}
+                      to={item.to}
+                      onClick={() => closeMenu()}
+                      className="block w-full py-3.5 text-base font-display font-black uppercase tracking-widest transition-colors"
+                      style={{ color: active === item.to ? "#FF6FB5" : "rgba(255, 255, 255, 0.85)" }}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+                {isEdition && (
+                  <li className="w-full text-center">
+                    <Link to="/" onClick={() => closeMenu()} className="block w-full py-3.5 text-sm font-bold uppercase tracking-widest text-white/75">
+                      Voltar ao início
+                    </Link>
+                  </li>
+                )}
+              </ul>
+              <a
+                href={cta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setMenuOpen(false)}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.4 }}
-                className="dhe-btn-primary px-12 py-4 shadow-lg focus:outline-none cursor-pointer text-center"
-                style={{ textDecoration: "none" }}
+                onClick={() => closeMenu()}
+                className="dhe-btn-primary px-12 py-4 shadow-lg text-center"
               >
-                Tenho interesse
-              </motion.a>
-            </div>
+                {cta.label}
+              </a>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
