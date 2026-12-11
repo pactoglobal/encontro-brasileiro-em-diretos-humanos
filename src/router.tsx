@@ -17,8 +17,10 @@ const HEADER_OFFSET = 96;
 const SCROLL_POLL_MS = 100;
 const SCROLL_POLL_ATTEMPTS = 30;
 
-export const ROUTES = ["/", "/edicoes", "/2026"] as const;
-export type RoutePath = (typeof ROUTES)[number];
+import { EDITIONS } from "./data/editions";
+
+export const ROUTES = ["/", "/edicoes"] as const;
+export type RoutePath = string;
 
 /** Remove barra final e normaliza caixa: "/2026/" → "/2026". */
 export function normalizePath(pathname: string): string {
@@ -26,10 +28,11 @@ export function normalizePath(pathname: string): string {
   return trimmed === "" ? "/" : trimmed;
 }
 
-/** Rota conhecida ou null (a UI trata null como home). */
+/** Rota conhecida (fixa ou de uma edição em EDITIONS) ou null — a UI trata null como home. */
 export function matchRoute(pathname: string): RoutePath | null {
   const path = normalizePath(pathname);
-  return (ROUTES as readonly string[]).includes(path) ? (path as RoutePath) : null;
+  if ((ROUTES as readonly string[]).includes(path)) return path;
+  return EDITIONS.some((edition) => edition.path === path) ? path : null;
 }
 
 /** "#/programacao" ou "#programacao" → "programacao". */

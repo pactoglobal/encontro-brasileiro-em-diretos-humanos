@@ -141,3 +141,16 @@ Exemplo para 2027:
 ---
 
 Nota: elaborado com apoio de IA, revisar antes de finalizar.
+
+
+---
+
+## 9. Abrir a 2ª edição (2027): o que muda no código
+
+A página de cada edição realizada é um único template (`src/pages/EditionPage.tsx`) que lê o registro da edição em `EDITIONS`. Não existe mais uma página por ano.
+
+1. **Encerre a 1ª edição** em `EDITIONS`: mantenha o registro, com `numbers`, `memoryVideo` e `gallery` preenchidos, e liste em `blocks` só o conteúdo que existe de fato.
+2. **Crie o registro da 2ª edição** em `EDITIONS` (`slug: "2027"`, `path: "/2027"`), com `blocks: []` até ter o conteúdo. Os blocos de palestrantes, empreendedores, atrações, diálogos, local e organizadores só aparecem quando a edição os declarar.
+3. **Atualize `NEXT_EDITION`** para a 3ª edição (ou para a fase de inscrição da próxima).
+4. A rota `/2027` existe assim que o registro está em `EDITIONS`: `src/router.tsx` reconhece qualquer caminho de edição cadastrada. Antes disso, `/2027` cai na home.
+5. Os dados de conteúdo ainda são compartilhados (`speakers.ts`, `agenda.ts`, `faq.ts`). Quando a 2ª edição tiver palestrantes próprios, mover esses dados para uma pasta por edição antes de declarar o bloco.

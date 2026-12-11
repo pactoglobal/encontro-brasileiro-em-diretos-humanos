@@ -1,15 +1,15 @@
 import { motion } from "framer-motion";
 import { Calendar, CheckCircle2, Clock, MapPin } from "lucide-react";
 import { Link } from "../router";
-import type { Edition } from "../data/editions";
+import type { Edition, EditionBlock } from "../data/editions";
 import { Breadcrumb } from "./ui/Breadcrumb";
 
 /** Atalhos para as seções de acervo da página da edição. */
-const SECTION_LINKS = [
-  { id: "palestrantes", label: "Palestrantes" },
-  { id: "empreendedores", label: "Empreendedores" },
-  { id: "dialogos", label: "Diálogos" },
-  { id: "local", label: "Local" },
+const SECTION_LINKS: { id: string; label: string; block: EditionBlock }[] = [
+  { id: "palestrantes", label: "Palestrantes", block: "speakers" },
+  { id: "empreendedores", label: "Empreendedores", block: "entrepreneurs" },
+  { id: "dialogos", label: "Diálogos", block: "dialogues" },
+  { id: "local", label: "Local", block: "venue" },
 ];
 
 /** Abertura da página de uma edição realizada: selo, trilha e tema. */
@@ -85,7 +85,7 @@ export function EditionHero({ edition }: { edition: Edition }) {
 
         <nav aria-label={`Seções da ${edition.ordinal}`}>
           <ul className="flex flex-wrap gap-2">
-            {SECTION_LINKS.map(({ id, label }) => (
+            {SECTION_LINKS.filter(({ block }) => edition.blocks.includes(block)).map(({ id, label }) => (
               <li key={id}>
                 <Link
                   to={`${edition.path}#${id}`}

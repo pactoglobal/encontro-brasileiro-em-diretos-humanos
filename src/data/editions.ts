@@ -76,6 +76,9 @@ export interface GalleryImage {
   credit: string | null;
 }
 
+/** Blocos de conteúdo do acervo. Só aparecem na página da edição os listados em `blocks`. */
+export type EditionBlock = "speakers" | "entrepreneurs" | "attractions" | "dialogues" | "venue" | "organizers";
+
 export interface Edition {
   /** Segmento da URL: "/2026". */
   slug: string;
@@ -93,6 +96,8 @@ export interface Edition {
   venue: Venue;
   status: EditionStatus;
   summary: string;
+  /** Blocos de conteúdo desta edição (palestrantes, diálogos etc.). Edição nova começa vazia. */
+  blocks: EditionBlock[];
   /** Números derivados de dados reais; null = bloco oculto. */
   numbers: EditionNumber[] | null;
   /** Temas que estiveram em debate; null = bloco oculto. */
@@ -151,6 +156,7 @@ export const EDITIONS: Edition[] = [
     // Números da programação são calculados em data/agenda.ts.
     // Público presentes: "669 pessoas presentes" (relatório pós-evento, slide 15 e base
     // do NPS). O "público de 500" do material prévio era estimativa e não entra.
+    blocks: ["speakers", "entrepreneurs", "attractions", "dialogues", "venue", "organizers"],
     numbers: [
       { value: AGENDA_STATS.sessions, label: "sessões de conteúdo", source: "data/agenda.ts — abertura, painéis, rodas e bate-papo" },
       { value: AGENDA_STATS.people, label: "pessoas na programação", source: "data/agenda.ts — palestrantes e mediação, sem repetição" },
@@ -160,7 +166,7 @@ export const EDITIONS: Edition[] = [
     ],
     highlights: SESSION_THEMES,
     gallery: null, // TODO(comunicação): fotos oficiais do Encontro de 04/08/2026
-    memoryVideo: null, // TODO(comunicação): ID do vídeo memória no YouTube
+    memoryVideo: { youtubeId: "-CV4FkhapVQ", title: "Vídeo memória · I Encontro Brasileiro de Direitos Humanos e Empresas" },
     coverImage: {
       src: "/identity/kv.png",
       alt: "Key visual da 1ª edição — Pluralidade que Constrói",
