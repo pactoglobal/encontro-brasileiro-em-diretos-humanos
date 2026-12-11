@@ -77,7 +77,7 @@ export interface GalleryImage {
 }
 
 /** Blocos de conteúdo do acervo. Só aparecem na página da edição os listados em `blocks`. */
-export type EditionBlock = "speakers" | "entrepreneurs" | "attractions" | "dialogues" | "venue" | "organizers";
+export type EditionBlock = "entrepreneurs" | "attractions" | "dialogues" | "venue" | "organizers";
 
 export interface Edition {
   /** Segmento da URL: "/2026". */
@@ -153,7 +153,7 @@ export const EDITIONS: Edition[] = [
     status: "realizada",
     summary:
       "A primeira edição reuniu empresas, sociedade civil, poder público, academia, organismos internacionais e titulares de direitos na Cinemateca Brasileira para debater conduta empresarial responsável a partir do tema Pluralidade que Constrói.",
-    blocks: ["speakers", "entrepreneurs", "attractions", "dialogues", "venue", "organizers"],
+    blocks: ["entrepreneurs", "attractions", "dialogues", "venue", "organizers"],
     // Grandes números do relatório pós-evento (apresentação NPS 2026). Não dependem da programação.
     numbers: [
       { value: 669, label: "pessoas presentes", source: "Relatório pós-evento DH&E 2026 (slide 15)" },

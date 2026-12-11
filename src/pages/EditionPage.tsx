@@ -1,6 +1,5 @@
 import { EditionHero } from "../components/EditionHero";
 import { LastEdition } from "../components/LastEdition";
-import { Speakers } from "../components/Speakers";
 import { EntrepreneurArea } from "../components/EntrepreneurArea";
 import { Attractions } from "../components/Attractions";
 import { Dialogues } from "../components/Dialogues";
@@ -30,7 +29,6 @@ export function EditionPage({ edition }: { edition: Edition }) {
     <>
       <EditionHero edition={edition} />
       <LastEdition edition={edition} />
-      {has("speakers") && <Speakers />}
       {has("entrepreneurs") && <EntrepreneurArea />}
       {has("attractions") && <Attractions />}
       {has("dialogues") && <Dialogues />}

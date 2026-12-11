@@ -14,7 +14,7 @@ import { hashToId, installHistoryScroll, matchRoute, navigate, scrollToHash, use
  * Seções que viraram acervo agora moram em /2026; as demais seguem na home.
  */
 const LEGACY_HASH_TARGETS: Record<string, string> = {
-  palestrantes: "/2026#palestrantes",
+  palestrantes: "/2026#atracoes",
   empreendedores: "/2026#empreendedores",
   dialogos: "/2026#dialogos",
   local: "/2026#local",

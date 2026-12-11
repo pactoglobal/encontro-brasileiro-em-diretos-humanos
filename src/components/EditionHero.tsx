@@ -6,7 +6,7 @@ import { Breadcrumb } from "./ui/Breadcrumb";
 
 /** Atalhos para as seções de acervo da página da edição. */
 const SECTION_LINKS: { id: string; label: string; block: EditionBlock }[] = [
-  { id: "palestrantes", label: "Palestrantes", block: "speakers" },
+  { id: "atracoes", label: "Palestrantes", block: "attractions" },
   { id: "empreendedores", label: "Empreendedores", block: "entrepreneurs" },
   { id: "dialogos", label: "Diálogos", block: "dialogues" },
   { id: "local", label: "Local", block: "venue" },

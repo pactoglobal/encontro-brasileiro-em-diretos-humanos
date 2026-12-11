@@ -136,7 +136,7 @@ export function LastEdition({ edition = LATEST_EDITION }: { edition?: Edition })
 
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            to={`${edition.path}#palestrantes`}
+            to={`${edition.path}#atracoes`}
             className="inline-flex items-center justify-center gap-2 min-h-11 whitespace-nowrap px-6 sm:px-8 py-3.5 rounded-full border border-white/30 text-white text-xs font-bold uppercase tracking-[0.1em] transition-colors hover:bg-white/10"
           >
             Ver palestrantes

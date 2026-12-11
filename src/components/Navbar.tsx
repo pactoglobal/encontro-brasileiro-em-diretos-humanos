@@ -27,7 +27,7 @@ const HOME_ITEMS: NavItem[] = [
 ];
 
 const EDITION_ITEMS: NavItem[] = [
-  { label: "Palestrantes", to: `${LATEST_EDITION.path}#palestrantes`, sections: ["palestrantes", "atracoes"] },
+  { label: "Palestrantes", to: `${LATEST_EDITION.path}#atracoes`, sections: ["atracoes"] },
   { label: "Empreendedores", to: `${LATEST_EDITION.path}#empreendedores`, sections: ["empreendedores"] },
   { label: "Diálogos", to: `${LATEST_EDITION.path}#dialogos`, sections: ["dialogos"] },
   { label: "Local", to: `${LATEST_EDITION.path}#local`, sections: ["local"] },

@@ -39,7 +39,7 @@ export function SpeakersShowcase() {
             description="Vozes do setor privado, organismos internacionais, poder público, sociedade civil, academia e titulares de direitos que integraram a programação."
           />
           <Link
-            to={`${LATEST_EDITION.path}#palestrantes`}
+            to={`${LATEST_EDITION.path}#atracoes`}
             className="dhe-btn-outline min-h-11 shrink-0 self-start md:self-auto"
           >
             Ver todos os palestrantes
@@ -74,7 +74,7 @@ export function SpeakersShowcase() {
           {REMAINING > 0 && (
             <motion.li variants={itemVariants} className="rounded-2xl bg-dhe-navy text-white p-4 flex flex-col items-center justify-center text-center gap-1">
               <Link
-                to={`${LATEST_EDITION.path}#palestrantes`}
+                to={`${LATEST_EDITION.path}#atracoes`}
                 className="flex flex-col items-center justify-center w-full h-full min-h-11"
               >
                 <span className="font-display font-black text-3xl leading-none">+{REMAINING}</span>
