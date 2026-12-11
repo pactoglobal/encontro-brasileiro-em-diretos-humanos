@@ -9,7 +9,7 @@ const NUMBER_COLORS = ["#E8187A", "#84E079", "#FF9E85", "#38BDF8"];
 
 function EditionNumbers({ numbers }: { numbers: NonNullable<Edition["numbers"]> }) {
   return (
-    <dl className="grid grid-cols-2 lg:grid-cols-5 gap-px rounded-3xl overflow-hidden border border-white/10 bg-white/10">
+    <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-3xl overflow-hidden border border-white/10 bg-white/10">
       {numbers.map((item, i) => (
         <div
           key={item.label}
@@ -113,7 +113,7 @@ export function LastEdition({ edition = LATEST_EDITION }: { edition?: Edition })
           <div>
             <h3 className="sr-only">A {edition.ordinal} em números</h3>
             <EditionNumbers numbers={edition.numbers} />
-            <p className="mt-3 text-xs text-white/60">Números da programação contados a partir da agenda publicada; público segundo o relatório pós-evento.</p>
+            <p className="mt-3 text-xs text-white/60">Números do relatório pós-evento do encontro.</p>
           </div>
         )}
 
