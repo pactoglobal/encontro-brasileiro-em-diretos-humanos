@@ -13,16 +13,16 @@ function EditionNumbers({ numbers }: { numbers: NonNullable<Edition["numbers"]> 
       {numbers.map((item, i) => (
         <div
           key={item.label}
-          className={`bg-[#0C2540] p-6 sm:p-7 flex flex-col-reverse gap-2 ${
+          className={`bg-[#0C2540] px-2 py-5 min-[400px]:px-4 sm:p-7 flex flex-col-reverse gap-2 ${
             numbers.length % 2 === 1 && i === numbers.length - 1 ? "col-span-2 lg:col-span-1" : ""
           }`}
         >
-          <dt className="text-[11px] font-black uppercase tracking-wider text-white/75 leading-tight">{item.label}</dt>
+          <dt className="text-[10px] min-[400px]:text-[11px] font-black uppercase min-[400px]:tracking-wider text-white/75 leading-tight">{item.label}</dt>
           <dd
-            className="font-display font-black leading-none tabular-nums"
+            className="font-display font-black leading-[1.2] tabular-nums"
             style={{ color: NUMBER_COLORS[i % NUMBER_COLORS.length], fontSize: "clamp(2.25rem, 5vw, 3.5rem)" }}
           >
-            {item.value}
+            {item.value.toLocaleString("pt-BR")}
           </dd>
         </div>
       ))}

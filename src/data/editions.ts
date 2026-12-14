@@ -156,10 +156,10 @@ export const EDITIONS: Edition[] = [
     blocks: ["entrepreneurs", "attractions", "dialogues", "venue", "organizers"],
     // Grandes números do relatório pós-evento (apresentação NPS 2026). Não dependem da programação.
     numbers: [
-      { value: 669, label: "pessoas presentes", source: "Relatório pós-evento DH&E 2026 (slide 15)" },
-      { value: 10, label: "horas de evento", source: "Relatório pós-evento DH&E 2026 (slide 15)" },
-      { value: 40, label: "palestrantes", source: "Relatório pós-evento DH&E 2026 (slide 15)" },
-      { value: 82, label: "NPS do público", source: "Pesquisa pós-evento, 140 respostas (slide 68), arredondado" },
+      { value: 500, label: "pessoas no público", source: "Relatório NPS 2026, Encontro DH&E (slide 32)" },
+      { value: 57, label: "palestrantes", source: "Relatório NPS 2026, Encontro DH&E (slide 32)" },
+      { value: 11, label: "empreendedores", source: "Relatório NPS 2026, Encontro DH&E (slide 32)" },
+      { value: 89.2, label: "NPS do público (93 respostas)", source: "Relatório NPS 2026, Encontro DH&E (slide 70)" },
     ],
     highlights: SESSION_THEMES,
     gallery: null, // TODO(comunicação): fotos oficiais do Encontro de 04/08/2026
