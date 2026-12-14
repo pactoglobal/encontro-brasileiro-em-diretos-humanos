@@ -53,8 +53,8 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "quem-organiza",
     question: "Quem organiza o Encontro?",
-    answer: `O Encontro é organizado pelo ${ORGANIZER}. Na ${LATEST_EDITION.ordinal}, a realização foi da ADHE, com co-realização de OIT, OCDE, ACNUDH e Global Gateway/União Europeia, entre outros parceiros.`,
-    link: { label: "Ver realização e parceiros", href: "/#realizacao", external: false },
+    answer: `A ADHE realizou a ${LATEST_EDITION.ordinal} em conjunto com ${ORGANIZER}, ACNUDH, OIT, OCDE e Global Gateway/União Europeia.`,
+    link: { label: "Ver realização e correalização", href: "/#realizacao", external: false },
   },
   {
     id: "proxima-edicao",
@@ -67,12 +67,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: "Como faço para participar?",
     answer: participationAnswer(),
     link: { label: "Registrar interesse", href: NEXT_EDITION.interestUrl, external: true },
-  },
-  {
-    id: "parceria",
-    question: "Como minha organização pode apoiar ou patrocinar o Encontro?",
-    answer: `Fale com ${NEXT_EDITION.partnerContact.name}, da área de ${NEXT_EDITION.partnerContact.role} do Pacto Global – Rede Brasil, pelo e-mail ${NEXT_EDITION.partnerContact.email}, para conhecer as cotas e contrapartidas da ${NEXT_EDITION.ordinal}.`,
-    link: { label: "Ver como ser parceiro", href: "/#seja-parceiro", external: false },
   },
   {
     id: "palestrantes-1a-edicao",

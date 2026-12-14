@@ -121,8 +121,8 @@ export const NEXT_EDITION: NextEdition = {
   ordinal: "2ª edição",
   name: "II Encontro",
   year: 2027,
-  date: null, // UI: "Data a anunciar"
-  venue: null, // UI: "Local a anunciar"
+  date: null,
+  venue: null,
   startsAt: null,
   status: "em-preparacao",
   // TODO(comunicação): pedir o formulário de interesse da 2ª edição.
@@ -200,18 +200,17 @@ export function nextEditionStatusLabel(edition: NextEdition = NEXT_EDITION): str
 }
 
 export function nextEditionDateLabel(edition: NextEdition = NEXT_EDITION): string {
-  return edition.date ?? "Data a anunciar";
+  return edition.date ?? `Previsão para ${edition.year}`;
 }
 
 export function nextEditionVenueLabel(edition: NextEdition = NEXT_EDITION): string {
-  if (!edition.venue) return "Local a anunciar";
+  if (!edition.venue) return "Local a confirmar";
   return `${edition.venue.name} · ${edition.venue.city}`;
 }
 
-/** Selo curto: "2ª edição · 2027 · data a anunciar". */
+/** Selo da próxima edição. */
 export function nextEditionBadge(edition: NextEdition = NEXT_EDITION): string {
-  const date = edition.date ?? "data a anunciar";
-  return `${edition.ordinal} · ${edition.year} · ${date}`;
+  return `${edition.ordinal} · ${nextEditionDateLabel(edition)} · ${nextEditionVenueLabel(edition)}`;
 }
 
 export interface PhaseCta {

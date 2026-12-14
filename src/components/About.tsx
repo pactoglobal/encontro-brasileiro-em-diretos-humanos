@@ -111,9 +111,10 @@ export function About() {
                 Um espaço nacional de leitura crítica e diálogo
               </h3>
               <p className="text-sm leading-relaxed text-white">
-                O Encontro conecta o debate brasileiro às discussões internacionais e vai além das boas
-                práticas: coloca em pauta lições aprendidas, dilemas e falhas para fortalecer a conduta
-                empresarial responsável.
+                Empresas e titulares de direitos discutem como prevenir e reparar violações de direitos
+                humanos nas atividades empresariais. A primeira edição contou com a correalização
+                do Alto Comissariado das Nações Unidas para os Direitos Humanos (ACNUDH) e da
+                Organização Internacional do Trabalho (OIT).
               </p>
             </div>
           </motion.article>
@@ -140,7 +141,7 @@ export function About() {
                   Quem participa do Encontro
                 </h3>
                 <p className="text-sm text-white font-medium leading-relaxed">
-                  Uma coalizão diversa de atores estratégicos, com participação efetiva de titulares de direitos.
+                  Titulares de direitos, empresas, sindicatos, governos e sociedade civil dialogam com especialistas de organismos internacionais, como o ACNUDH e a OIT.
                 </p>
               </div>
               <ul className="flex flex-wrap gap-2.5 lg:max-w-md">

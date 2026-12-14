@@ -1,5 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Link } from "../router";
+import { ArrowUpRight } from "lucide-react";
 import {
   NEXT_EDITION,
   RSVP_EMAIL,
@@ -31,13 +30,6 @@ export function NextEditionCta() {
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 <span className="sr-only">(abre em nova aba)</span>
               </a>
-              <Link
-                to="/#seja-parceiro"
-                className="inline-flex items-center justify-center gap-2 min-h-11 whitespace-nowrap px-6 sm:px-8 py-3.5 rounded-full border border-white/30 text-white text-xs font-bold uppercase tracking-[0.1em] hover:bg-white/10"
-              >
-                Seja parceiro
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
-import { useRef, useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useInView } from "../hooks/useInView";
+import { useEffect, useRef, useState, useCallback } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+
 
 import guilherme from "../assets/painelistas/guilherme-xavier.jpg";
 import camila from "../assets/painelistas/camila-zelezoglo.jpg";
@@ -109,7 +109,7 @@ function ConfirmadoCard({ person, index }: { person: Confirmado; index: number }
     <motion.div
       initial={{ opacity: 0, x: 40 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ type: "spring", stiffness: 80, damping: 16, delay: index * 0.05 }}
+      transition={{ type: "spring", stiffness: 80, damping: 16, delay: Math.min(index, 4) * 0.05 }}
       whileHover={{ y: -6, transition: { type: "spring", stiffness: 300, damping: 18 } }}
       className="group relative overflow-hidden rounded-[22px] flex-shrink-0 select-none w-[248px] sm:w-[280px] shadow-[0_16px_36px_rgba(0,0,0,0.35)] border border-white/5"
       style={{ minHeight: "372px" }}
@@ -117,7 +117,7 @@ function ConfirmadoCard({ person, index }: { person: Confirmado; index: number }
       {/* Foto de rosto — quadro cheio */}
       <img
         src={person.photo}
-        alt={person.name}
+        alt=""
         loading="lazy"
         className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
       />
@@ -150,7 +150,7 @@ function ConfirmadoCard({ person, index }: { person: Confirmado; index: number }
           <h3 className="font-display font-black leading-tight text-lg mb-1" style={{ color: "#ffffff" }}>
             {person.name}
           </h3>
-          <p className="text-[13px] font-bold leading-snug mb-1" style={{ color: person.accent === BLUE ? "#7DD3FC" : person.accent }}>
+          <p className="text-[13px] font-bold leading-snug mb-1" style={{ color: "#fff" }}>
             {person.role}
           </p>
           <p className="text-[11px] text-white/85 leading-snug">{person.org}</p>
@@ -164,115 +164,90 @@ function ConfirmadoCard({ person, index }: { person: Confirmado; index: number }
   );
 }
 
-export function Attractions() {
-  const [ref, inView] = useInView();
+export function Attractions({ id = "atracoes" }: { id?: string }) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
+  const visible = useInView(scrollRef, { amount: 0.2 });
+  const reducedMotion = useReducedMotion();
+  const [playing, setPlaying] = useState<boolean | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const running = playing ?? !reducedMotion;
 
-  const updateScrollState = useCallback(() => {
+  const move = useCallback((direction: number) => {
     const el = scrollRef.current;
-    if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 10);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 10);
-  }, []);
+    if (!el || el.children.length < 2) return;
+    const step = el.children[1].getBoundingClientRect().left - el.children[0].getBoundingClientRect().left;
+    const end = el.scrollWidth - el.clientWidth;
+    const wrap = direction > 0 ? el.scrollLeft >= end - 2 : el.scrollLeft <= 2;
+    const left = wrap ? (direction > 0 ? 0 : end) : el.scrollLeft + direction * step;
+    el.scrollTo({ left, behavior: reducedMotion || wrap ? "instant" : "smooth" });
+  }, [reducedMotion]);
 
-  const scroll = useCallback((dir: "left" | "right") => {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir === "left" ? -320 : 320, behavior: "smooth" });
-  }, []);
+  useEffect(() => {
+    if (!visible || !running || hovered) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) move(1);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [visible, running, hovered, move]);
+
+  function step(direction: number) {
+    setPlaying(false);
+    move(direction);
+  }
+
+  const control = "inline-flex items-center justify-center size-11 rounded-full border border-dhe-navy/25 text-dhe-navy bg-white hover:bg-dhe-navy hover:text-white";
 
   return (
-    <section id="atracoes" aria-labelledby="atracoes-title" className="dhe-section-light relative overflow-hidden">
-      {/* Background decorativo */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-dhe-magenta/5 rounded-full blur-3xl" />
-        <div className="absolute -top-20 -left-20 w-[300px] h-[300px] bg-dhe-green/5 rounded-full blur-3xl" />
-      </div>
-
-      <div className="dhe-container" ref={ref as React.RefObject<HTMLDivElement>}>
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ type: "spring", stiffness: 60, damping: 15 }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-6"
-        >
+    <section id={id} aria-labelledby={`${id}-title`} aria-roledescription="carrossel" className="bg-[#F1EFEA] py-16 lg:py-20">
+      <div className="dhe-container">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-5">
           <div>
-            <p className="dhe-section-label">Na programação</p>
-            <div className="dhe-stripe-divider">
-              <span /><span /><span /><span />
-            </div>
-            <h2 id="atracoes-title" className="text-3xl sm:text-4xl font-display font-black text-dhe-navy">
-              Quem integrou a programação
+            <p className="dhe-section-label">1ª edição · 2026</p>
+            <div className="dhe-stripe-divider" aria-hidden="true"><span /><span /><span /><span /></div>
+            <h2 id={`${id}-title`} className="text-3xl sm:text-4xl font-display font-black text-dhe-navy">
+              Palestrantes do Encontro
             </h2>
-            <p className="text-base text-dhe-text-muted mt-2 max-w-lg">
-              Lideranças do setor privado, poder público, sociedade civil, organismos internacionais e titulares de direitos que integraram a programação de 04 de agosto de 2026.
+            <p className="text-base text-dhe-text-muted mt-2 max-w-2xl">
+              Conheça algumas das vozes que participaram dos debates na Cinemateca Brasileira.
             </p>
           </div>
-
-          {/* Controles de navegação */}
           <div className="flex gap-3 shrink-0">
-            <motion.button
-              type="button"
-              onClick={() => scroll("left")}
-              disabled={!canScrollLeft}
-              whileHover={canScrollLeft ? { scale: 1.08 } : {}}
-              whileTap={canScrollLeft ? { scale: 0.95 } : {}}
-              className="w-11 h-11 rounded-full flex items-center justify-center border border-dhe-border bg-white shadow-sm transition-all duration-200 disabled:opacity-30"
-              aria-label="Anterior"
-            >
-              <ChevronLeft className="w-5 h-5 text-dhe-navy" strokeWidth={2} />
-            </motion.button>
-            <motion.button
-              type="button"
-              onClick={() => scroll("right")}
-              disabled={!canScrollRight}
-              whileHover={canScrollRight ? { scale: 1.08 } : {}}
-              whileTap={canScrollRight ? { scale: 0.95 } : {}}
-              className="w-11 h-11 rounded-full flex items-center justify-center bg-dhe-navy text-white shadow-sm transition-all duration-200 disabled:opacity-30"
-              aria-label="Próximo"
-            >
-              <ChevronRight className="w-5 h-5" strokeWidth={2} />
-            </motion.button>
+            <button type="button" className={control} aria-label={running ? "Pausar rolagem" : "Iniciar rolagem"}
+              aria-controls={`${id}-lista`} onClick={() => setPlaying(!running)}>
+              {running ? <Pause size={18} /> : <Play size={18} />}
+            </button>
+            <button type="button" className={control} aria-label="Palestrante anterior" aria-controls={`${id}-lista`} onClick={() => step(-1)}>
+              <ChevronLeft size={20} />
+            </button>
+            <button type="button" className={control} aria-label="Próximo palestrante" aria-controls={`${id}-lista`} onClick={() => step(1)}>
+              <ChevronRight size={20} />
+            </button>
           </div>
-        </motion.div>
+        </div>
+        <div
+          id={`${id}-lista`}
+          ref={scrollRef}
+          tabIndex={0}
+          role="group"
+          aria-label="Palestrantes da primeira edição"
+          className="flex gap-4 overflow-x-auto pt-2 pb-7 dhe-scroll-snap"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onPointerDown={() => setPlaying(false)}
+          onFocus={() => setPlaying(false)}
+          onWheel={(event) => { if (event.deltaX) setPlaying(false); }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+              event.preventDefault();
+              step(event.key === "ArrowLeft" ? -1 : 1);
+            }
+          }}
+        >
+          {CONFIRMADOS.map((p, i) => (
+            <ConfirmadoCard key={p.name} person={p} index={i} />
+          ))}
+        </div>
       </div>
-
-      {/* Carrossel com scroll horizontal */}
-      <AnimatePresence>
-        {inView && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="relative"
-          >
-            {/* Fade esquerda */}
-            <div
-              className="absolute left-0 top-0 bottom-0 w-16 z-10 pointer-events-none transition-opacity duration-300"
-              style={{ background: "linear-gradient(to right, #F1EFEA, transparent)", opacity: canScrollLeft ? 1 : 0 }}
-            />
-            {/* Fade direita */}
-            <div
-              className="absolute right-0 top-0 bottom-0 w-16 z-10 pointer-events-none"
-              style={{ background: "linear-gradient(to left, #F1EFEA, transparent)" }}
-            />
-
-            <div
-              ref={scrollRef}
-              onScroll={updateScrollState}
-              className="flex gap-4 overflow-x-auto pb-6 dhe-scroll-snap"
-              style={{ paddingLeft: "calc(max(1.25rem, (100vw - 80rem) / 2 + 1.25rem))", paddingRight: "calc(max(1.25rem, (100vw - 80rem) / 2 + 1.25rem))" }}
-            >
-              {CONFIRMADOS.map((p, i) => (
-                <ConfirmadoCard key={p.name} person={p} index={i} />
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

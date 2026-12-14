@@ -17,14 +17,14 @@ interface NavItem {
 // Ordem = estrutura canônica da home (ler da esquerda para a direita = rolar a página).
 const HOME_ITEMS: NavItem[] = [
   { label: "O Encontro", to: "/#sobre", sections: ["sobre", "o-que-entrega"] },
-  { label: "1ª edição", to: "/#primeira-edicao", sections: ["primeira-edicao", "quem-passou"] },
+  { label: "1ª edição", to: "/#primeira-edicao", sections: ["primeira-edicao"] },
+  { label: "Palestrantes", to: "/#quem-passou", sections: ["quem-passou"] },
   { label: "Edições", to: "/edicoes", sections: [] },
   { label: "Contexto", to: "/#contexto", sections: ["contexto"] },
   { label: "Pacto Global", to: "/#pacto-global", sections: ["pacto-global", "realizacao"] },
   ...(HAS_GALLERY ? [{ label: "Galeria", to: "/#galeria", sections: ["galeria"] }] : []),
   ...(HAS_SOCIAL ? [{ label: "Redes", to: "/#redes", sections: ["redes"] }] : []),
   { label: "FAQ", to: "/#faq", sections: ["faq"] },
-  { label: "Seja parceiro", to: "/#seja-parceiro", sections: ["seja-parceiro"] },
 ];
 
 const EDITION_ITEMS: NavItem[] = [
@@ -34,7 +34,7 @@ const EDITION_ITEMS: NavItem[] = [
   { label: "Empreendedores", to: `${LATEST_EDITION.path}#empreendedores`, sections: ["empreendedores"] },
   { label: "Diálogos", to: `${LATEST_EDITION.path}#dialogos`, sections: ["dialogos"] },
   { label: "Local", to: `${LATEST_EDITION.path}#local`, sections: ["local"] },
-  { label: "Parceiros", to: `${LATEST_EDITION.path}#organizadores`, sections: ["organizadores"] },
+  { label: "Realização", to: `${LATEST_EDITION.path}#organizadores`, sections: ["organizadores"] },
 ];
 
 const ACTIVE_OFFSET = 140;

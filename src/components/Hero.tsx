@@ -8,7 +8,6 @@ import {
   NEXT_EDITION,
   nextEditionBadge,
   nextEditionCta,
-  nextEditionStatusLabel,
 } from "../data/editions";
 
 const spring = (delay: number) => ({ delay, type: "spring" as const, stiffness: 80 });
@@ -48,9 +47,7 @@ export function Hero() {
             className="inline-flex flex-wrap items-center gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.1em] px-3 sm:px-4 py-2 rounded-2xl sm:rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white mb-7"
           >
             <span className="w-2 h-2 rounded-full shrink-0 bg-dhe-magenta animate-pulse" aria-hidden="true" />
-            <span>{NEXT_EDITION.date ? nextEditionBadge() : `${NEXT_EDITION.ordinal} · ${NEXT_EDITION.year}`}</span>
-            <span className="text-white/60" aria-hidden="true">·</span>
-            <span className="text-[#FF93C4]">{nextEditionStatusLabel()}</span>
+            <span>{nextEditionBadge()}</span>
           </motion.p>
 
           <motion.h1

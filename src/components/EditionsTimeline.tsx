@@ -96,7 +96,7 @@ function NextEditionCard({ Heading, full }: { Heading: HeadingTag; full: boolean
       </ul>
       {full && (
         <p className="text-sm text-dhe-text-muted leading-relaxed">
-          A próxima edição está sendo construída com parceiros e com os aprendizados da 1ª edição.
+          A programação da próxima edição será divulgada neste site.
           Deixe seu contato para receber a data e o local assim que forem anunciados.
         </p>
       )}

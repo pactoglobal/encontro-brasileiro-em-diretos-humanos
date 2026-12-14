@@ -21,8 +21,9 @@ const LEGACY_HASH_TARGETS: Record<string, string> = {
   atracoes: "/2026#atracoes",
   organizadores: "/2026#organizadores",
   sobre: "/#sobre",
-  patrocinio: "/#seja-parceiro",
-  contato: "/#seja-parceiro",
+  patrocinio: "/#realizacao",
+  "seja-parceiro": "/#realizacao",
+  contato: "/#faq",
 };
 
 function legacyTarget(pathname: string, hash: string): string | null {
