@@ -33,7 +33,7 @@ export function HomePage() {
       <Deliverables />
 
       {/* 2 · Sobre a última edição (recap, números, vídeo, speakers, acervo) */}
-      <LastEdition />
+      <LastEdition showResults />
       <SpeakersShowcase />
 
       {/* 3 · Chamada curta para parceiros → #seja-parceiro */}

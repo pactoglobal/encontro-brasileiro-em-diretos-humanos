@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { HAS_SOCIAL, SOCIAL_LINKS } from "../data/social";
+import { LATEST_EDITION } from "../data/editions";
+import { Link } from "../router";
 import styles from "./Social.module.css";
 import { SectionHeader } from "./ui/SectionHeader";
 
@@ -48,6 +50,12 @@ export function Social() {
             </li>
           ))}
         </ul>
+        {LATEST_EDITION.results && (
+          <Link to="/#resultados" className="inline-flex items-center min-h-11 mt-5 gap-2 font-bold text-dhe-magenta-ink hover:underline">
+            Ver indicadores de redes sociais, site e imprensa de {LATEST_EDITION.year}
+            <span aria-hidden="true">↑</span>
+          </Link>
+        )}
       </div>
     </section>
   );

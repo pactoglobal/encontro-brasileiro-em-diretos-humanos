@@ -1,17 +1,18 @@
 import type { CommunicationReport } from "../data/results2026";
 import { SectionHeader } from "./ui/SectionHeader";
 
-export function CommunicationResults({ report, year }: { report: CommunicationReport; year: number }) {
+export function CommunicationResults({ report, year, embedded = false }: { report: CommunicationReport; year: number; embedded?: boolean }) {
   const { social, cards } = report;
   const maximum = Math.max(1, ...social.counts.map(({ value }) => value));
 
   return (
-    <section id="resultados" aria-labelledby="resultados-title" className="bg-[#F1EFEA] py-16 lg:py-20">
-      <div className="dhe-container">
+    <section id="resultados" aria-labelledby="resultados-title" className={embedded ? "text-dhe-text-main" : "bg-[#F1EFEA] py-16 lg:py-20"}>
+      <div className={embedded ? undefined : "dhe-container"}>
         <SectionHeader
           id="resultados-title"
+          tone={embedded ? "dark" : "light"}
           label={`Resultados de ${year}`}
-          title={<span className="text-balance">Alcance digital e cobertura da imprensa</span>}
+          title={<span className="text-balance">Redes sociais, site e imprensa</span>}
           className="mb-9"
         />
         <article className="rounded-3xl bg-white p-5 sm:p-8 lg:p-10 border border-dhe-navy/10">
@@ -69,7 +70,7 @@ export function CommunicationResults({ report, year }: { report: CommunicationRe
             </article>
           ))}
         </div>
-        <p className="text-xs mt-4 text-dhe-text-muted">Fonte: relatório pós-evento do Encontro de {year} e clipping da Boxnet.</p>
+        <p className={`text-xs mt-4 ${embedded ? "text-white/75" : "text-dhe-text-muted"}`}>Fonte: relatório pós-evento do Encontro de {year} e clipping da Boxnet.</p>
       </div>
     </section>
   );
