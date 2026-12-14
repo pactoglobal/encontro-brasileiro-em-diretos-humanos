@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { HAS_SOCIAL, SOCIAL_LINKS } from "../data/social";
+import styles from "./Social.module.css";
 import { SectionHeader } from "./ui/SectionHeader";
 
 /** Redes sociais oficiais. Oculta enquanto SOCIAL_LINKS estiver vazio. */
@@ -23,13 +24,25 @@ export function Social() {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="dhe-card-editorial flex items-center justify-between gap-3 p-5 min-h-11"
+                className={styles.card}
               >
-                <span>
-                  <span className="block font-display font-black text-dhe-navy text-lg">{link.network}</span>
-                  <span className="block break-words text-sm text-dhe-text-muted">{link.handle}</span>
+                <img
+                  src={link.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className={styles.photo}
+                  style={{ objectPosition: link.position }}
+                />
+                <span className={styles.glass}>
+                  <span className="min-w-0">
+                    <span className="block font-display font-black text-xl leading-tight">{link.network}</span>
+                    <span className="block mt-1 text-sm leading-snug text-balance">{link.handle}</span>
+                  </span>
+                  <span className={styles.arrow} aria-hidden="true">
+                    <ArrowUpRight size={21} />
+                  </span>
                 </span>
-                <ArrowUpRight className="w-5 h-5 text-dhe-magenta-ink" aria-hidden="true" />
                 <span className="sr-only">(abre em nova aba)</span>
               </a>
             </li>
