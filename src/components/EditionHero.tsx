@@ -92,6 +92,13 @@ export function EditionHero({ edition }: { edition: Edition }) {
                 </Link>
               </li>
             ) : null}
+            {edition.results && (
+              <li>
+                <Link to={`${edition.path}#resultados`} className="inline-flex items-center min-h-11 px-5 rounded-full border border-white/25 bg-white/[0.04] text-white text-xs font-bold uppercase tracking-wider hover:bg-white/15">
+                  Resultados
+                </Link>
+              </li>
+            )}
             {SECTION_LINKS.filter(({ block }) => edition.blocks.includes(block)).map(({ id, label }) => (
               <li key={id}>
                 <Link

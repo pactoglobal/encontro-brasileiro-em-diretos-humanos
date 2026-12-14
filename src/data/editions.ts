@@ -1,3 +1,4 @@
+import { RESULTS_2026, type CommunicationReport } from "./results2026";
 import { PHOTOS_2026 } from "./photos2026";
 
 /**
@@ -107,6 +108,7 @@ export interface Edition {
   highlights: string[] | null;
   /** Fotos do Encontro realizado (NÃO usar fotos dos Diálogos aqui). */
   gallery: GalleryImage[] | null;
+  results?: CommunicationReport;
   /** Vídeo memória no YouTube: só o ID (trecho depois de "v="). */
   memoryVideo: { youtubeId: string; title: string } | null;
   /** Imagem de capa do card no acervo. */
@@ -156,6 +158,7 @@ export const EDITIONS: Edition[] = [
     status: "realizada",
     summary:
       "A primeira edição reuniu empresas, sociedade civil, poder público, academia, organismos internacionais e titulares de direitos na Cinemateca Brasileira para debater conduta empresarial responsável a partir do tema Pluralidade que Constrói.",
+    results: RESULTS_2026,
     blocks: ["entrepreneurs", "attractions", "dialogues", "venue", "organizers"],
     // Grandes números do relatório pós-evento (apresentação NPS 2026). Não dependem da programação.
     numbers: [

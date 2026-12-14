@@ -1,3 +1,4 @@
+import { CommunicationResults } from "../components/CommunicationResults";
 import { Gallery } from "../components/Gallery";
 import { EditionHero } from "../components/EditionHero";
 import { LastEdition } from "../components/LastEdition";
@@ -31,6 +32,7 @@ export function EditionPage({ edition }: { edition: Edition }) {
       <EditionHero edition={edition} />
       <LastEdition edition={edition} />
       <Gallery edition={edition} />
+      {edition.results && <CommunicationResults report={edition.results} year={edition.year} />}
       {has("entrepreneurs") && <EntrepreneurArea />}
       {has("attractions") && <Attractions />}
       {has("dialogues") && <Dialogues />}
