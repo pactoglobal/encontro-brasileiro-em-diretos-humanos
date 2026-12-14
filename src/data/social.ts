@@ -1,20 +1,14 @@
-/**
- * Perfis oficiais nas redes sociais.
- *
- * TODO(comunicação): enviar as URLs oficiais (Pacto Global – Rede Brasil e/ou
- * do Encontro). Nenhuma URL de rede social existia no código do site, então a
- * lista está vazia de propósito — NÃO preencher com URLs supostas.
- * Enquanto estiver vazia, a seção "Redes sociais" e seu item de menu ficam ocultos.
- *
- * Exemplo de item:
- *   { network: "Instagram", handle: "@usuario", url: "https://www.instagram.com/usuario/" }
- */
+// Perfis institucionais publicados pelo Fórum Ambição 2030.
 export interface SocialLink {
   network: string;
   handle: string;
   url: string;
 }
 
-export const SOCIAL_LINKS: SocialLink[] = [];
+export const SOCIAL_LINKS: SocialLink[] = [
+  { network: "Instagram", handle: "@pactoglobalonubr", url: "https://www.instagram.com/pactoglobalonubr/" },
+  { network: "LinkedIn", handle: "Pacto Global da ONU – Rede Brasil", url: "https://www.linkedin.com/company/pactoglobalonubr/" },
+  { network: "YouTube", handle: "@pactoglobalonubr", url: "https://www.youtube.com/@pactoglobalonubr" },
+];
 
 export const HAS_SOCIAL: boolean = SOCIAL_LINKS.length > 0;

@@ -1,3 +1,5 @@
+import { PHOTOS_2026 } from "./photos2026";
+
 /**
  * ─────────────────────────────────────────────────────────────────────────────
  * FONTE ÚNICA DAS EDIÇÕES DO ENCONTRO
@@ -100,6 +102,7 @@ export interface Edition {
   blocks: EditionBlock[];
   /** Números derivados de dados reais; null = bloco oculto. */
   numbers: EditionNumber[] | null;
+  sectors?: string[];
   /** Temas que estiveram em debate; null = bloco oculto. */
   highlights: string[] | null;
   /** Fotos do Encontro realizado (NÃO usar fotos dos Diálogos aqui). */
@@ -159,10 +162,18 @@ export const EDITIONS: Edition[] = [
       { value: 500, label: "pessoas no público", source: "Relatório NPS 2026, Encontro DH&E (slide 32)" },
       { value: 57, label: "palestrantes", source: "Relatório NPS 2026, Encontro DH&E (slide 32)" },
       { value: 11, label: "empreendedores", source: "Relatório NPS 2026, Encontro DH&E (slide 32)" },
+      { value: 2, label: "atrações artísticas", source: "Relatório NPS 2026, Encontro DH&E (slide 32)" },
+      { value: 12, label: "titulares de direitos trazidos pelo evento", source: "Relatório NPS 2026, Encontro DH&E (slide 32)" },
       { value: 89.2, label: "NPS do público (93 respostas)", source: "Relatório NPS 2026, Encontro DH&E (slide 70)" },
     ],
     highlights: SESSION_THEMES,
-    gallery: null, // TODO(comunicação): fotos oficiais do Encontro de 04/08/2026
+    gallery: PHOTOS_2026,
+    // Representação registrada no slide 34 do relatório de 2026.
+    sectors: [
+      "Empresas", "Governo Federal", "Pessoas trabalhadoras e sindicatos",
+      "Organismos internacionais", "Sociedade civil", "Povos indígenas",
+      "Comunidades quilombolas, ribeirinhas e tradicionais", "Academia",
+    ],
     memoryVideo: { youtubeId: "-CV4FkhapVQ", title: "Vídeo memória · I Encontro Brasileiro de Direitos Humanos e Empresas" },
     coverImage: {
       src: "/identity/kv.png",

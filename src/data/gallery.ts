@@ -4,7 +4,7 @@
  * REGRA: cada foto é rotulada pelo que ela realmente mostra. As fotos abaixo
  * são das ETAPAS PREPARATÓRIAS (Diálogos Regionais e Nacional) — nunca as
  * apresente como "fotos do Encontro". As fotos do Encontro de 04/08/2026
- * entram em EDITIONS[0].gallery (data/editions.ts) quando a comunicação enviar.
+ * entram em EDITIONS[0].gallery (data/editions.ts).
  */
 import { LATEST_EDITION, type GalleryImage } from "./editions";
 

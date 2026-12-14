@@ -200,7 +200,7 @@ export function EntrepreneurArea() {
               <span style={{ backgroundColor: "#E05A3A" }} />
             </div>
             
-            <h2 id="empreendedores-title" className="text-3xl sm:text-4xl font-display font-black text-dhe-navy mb-4">
+            <h2 id="empreendedores-title" className="text-2xl sm:text-4xl font-display font-black text-dhe-navy mb-4">
               Empreendedores de impacto da 1ª edição
             </h2>
             <p className="text-base text-dhe-text-muted leading-relaxed">

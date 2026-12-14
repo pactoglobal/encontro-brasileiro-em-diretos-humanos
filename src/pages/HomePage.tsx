@@ -46,7 +46,7 @@ export function HomePage() {
       <PactoGlobal />
       <Organizers variant="home" />
 
-      {/* 6 · Galeria (fotos do Encontro atrás de config null; Diálogos rotulados) */}
+      {/* 6 · Galeria (Encontro e Diálogos em blocos separados) */}
       <Gallery />
 
       {/* 7 · Redes sociais (oculta enquanto SOCIAL_LINKS estiver vazio) */}

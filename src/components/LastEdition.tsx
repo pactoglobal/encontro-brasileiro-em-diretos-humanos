@@ -9,11 +9,11 @@ const NUMBER_COLORS = ["#E8187A", "#84E079", "#FF9E85", "#38BDF8"];
 
 function EditionNumbers({ numbers }: { numbers: NonNullable<Edition["numbers"]> }) {
   return (
-    <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-3xl overflow-hidden border border-white/10 bg-white/10">
+    <dl className="grid grid-cols-2 md:grid-cols-3 gap-px rounded-3xl overflow-hidden border border-white/10 bg-white/10">
       {numbers.map((item, i) => (
         <div
           key={item.label}
-          className={`bg-[#0C2540] px-2 py-5 min-[400px]:px-4 sm:p-7 flex flex-col-reverse gap-2 ${
+          className={`bg-[#0C2540] justify-end px-2 py-5 min-[400px]:px-4 sm:p-7 flex flex-col-reverse gap-2 ${
             numbers.length % 2 === 1 && i === numbers.length - 1 ? "col-span-2 lg:col-span-1" : ""
           }`}
         >
@@ -82,7 +82,7 @@ export function LastEdition({ edition = LATEST_EDITION }: { edition?: Edition })
             <div className="mt-8">
               <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-white/70 mb-3">Setores reunidos</h3>
               <ul className="flex flex-wrap gap-2">
-                {AUDIENCE_SECTORS.map((sector) => (
+                {(edition.sectors ?? AUDIENCE_SECTORS).map((sector) => (
                   <li key={sector} className="text-xs font-bold px-3 py-2 rounded-xl bg-white/[0.06] border border-white/10 text-white/90">
                     {sector}
                   </li>
@@ -113,7 +113,7 @@ export function LastEdition({ edition = LATEST_EDITION }: { edition?: Edition })
           <div>
             <h3 className="sr-only">A {edition.ordinal} em números</h3>
             <EditionNumbers numbers={edition.numbers} />
-            <p className="mt-3 text-xs text-white/60">Números do relatório pós-evento do encontro.</p>
+            <p className="mt-3 text-xs text-white/60">Fonte: relatório pós-evento do Encontro, {edition.year}.</p>
           </div>
         )}
 

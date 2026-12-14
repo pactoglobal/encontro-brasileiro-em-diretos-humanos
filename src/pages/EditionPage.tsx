@@ -1,3 +1,4 @@
+import { Gallery } from "../components/Gallery";
 import { EditionHero } from "../components/EditionHero";
 import { LastEdition } from "../components/LastEdition";
 import { EntrepreneurArea } from "../components/EntrepreneurArea";
@@ -29,6 +30,7 @@ export function EditionPage({ edition }: { edition: Edition }) {
     <>
       <EditionHero edition={edition} />
       <LastEdition edition={edition} />
+      <Gallery edition={edition} />
       {has("entrepreneurs") && <EntrepreneurArea />}
       {has("attractions") && <Attractions />}
       {has("dialogues") && <Dialogues />}

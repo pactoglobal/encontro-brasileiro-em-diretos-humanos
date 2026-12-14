@@ -16,7 +16,7 @@ export function Social() {
           description="Bastidores, anúncios da próxima edição e conteúdos da agenda de Empresas e Direitos Humanos."
           className="mb-10"
         />
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <ul className="grid md:grid-cols-3 gap-4">
           {SOCIAL_LINKS.map((link) => (
             <li key={link.url}>
               <a
@@ -27,7 +27,7 @@ export function Social() {
               >
                 <span>
                   <span className="block font-display font-black text-dhe-navy text-lg">{link.network}</span>
-                  <span className="block text-sm text-dhe-text-muted">{link.handle}</span>
+                  <span className="block break-words text-sm text-dhe-text-muted">{link.handle}</span>
                 </span>
                 <ArrowUpRight className="w-5 h-5 text-dhe-magenta-ink" aria-hidden="true" />
                 <span className="sr-only">(abre em nova aba)</span>

@@ -18,6 +18,7 @@ interface NavItem {
 const HOME_ITEMS: NavItem[] = [
   { label: "O Encontro", to: "/#sobre", sections: ["sobre", "o-que-entrega"] },
   { label: "1ª edição", to: "/#primeira-edicao", sections: ["primeira-edicao", "quem-passou"] },
+  { label: "Edições", to: "/edicoes", sections: [] },
   { label: "Contexto", to: "/#contexto", sections: ["contexto"] },
   { label: "Pacto Global", to: "/#pacto-global", sections: ["pacto-global", "realizacao"] },
   ...(HAS_GALLERY ? [{ label: "Galeria", to: "/#galeria", sections: ["galeria"] }] : []),
@@ -27,6 +28,8 @@ const HOME_ITEMS: NavItem[] = [
 ];
 
 const EDITION_ITEMS: NavItem[] = [
+  { label: "Edições", to: "/edicoes", sections: [] },
+  { label: "Galeria", to: `${LATEST_EDITION.path}#galeria`, sections: ["galeria"] },
   { label: "Palestrantes", to: `${LATEST_EDITION.path}#atracoes`, sections: ["atracoes"] },
   { label: "Empreendedores", to: `${LATEST_EDITION.path}#empreendedores`, sections: ["empreendedores"] },
   { label: "Diálogos", to: `${LATEST_EDITION.path}#dialogos`, sections: ["dialogos"] },
@@ -171,13 +174,13 @@ export function Navbar() {
             {/* Links (desktop) */}
             <ul className="hidden xl:flex items-center gap-0.5">
               {items.map((item) => {
-                const isActive = active === item.to;
+                const isActive = route === item.to || active === item.to;
                 return (
                   <li key={item.to} className="relative">
                     <Link
                       to={item.to}
                       aria-current={isActive ? "location" : undefined}
-                      className="relative inline-flex items-center min-h-11 px-2.5 2xl:px-3 whitespace-nowrap rounded-full text-[10px] font-sans font-extrabold uppercase tracking-[0.12em] transition-colors duration-300 hover:opacity-100"
+                      className="relative inline-flex items-center min-h-11 px-2 2xl:px-2.5 whitespace-nowrap rounded-full text-[10px] font-sans font-extrabold uppercase tracking-[0.12em] transition-colors duration-300 hover:opacity-100"
                       style={{ color: linkColor(isActive) }}
                     >
                       {item.label}
@@ -201,7 +204,7 @@ export function Navbar() {
                 href={cta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 sm:px-5 whitespace-nowrap text-[10px] font-sans font-extrabold uppercase tracking-[0.1em] rounded-full transition-all duration-300 hover:shadow-lg"
+                className="hidden min-[380px]:inline-flex items-center justify-center gap-1.5 min-h-11 px-4 sm:px-5 whitespace-nowrap text-[10px] font-sans font-extrabold uppercase tracking-[0.1em] rounded-full transition-all duration-300 hover:shadow-lg"
                 style={{
                   background: scrolled ? "#C8115F" : "#FFFFFF",
                   color: scrolled ? "#FFFFFF" : "#0C2540",
@@ -247,7 +250,7 @@ export function Navbar() {
             className="dhe-on-dark fixed inset-0 z-40 xl:hidden"
           >
             <div className="absolute inset-0 bg-[#0C2540]/92 backdrop-blur-2xl" onClick={() => closeMenu()} aria-hidden="true" />
-            <nav aria-label="Menu" className="relative z-10 flex flex-col items-center justify-center h-full px-8 overflow-y-auto py-24">
+            <nav aria-label="Menu" className="relative z-10 flex flex-col items-center justify-start h-full px-5 overflow-y-auto pt-24 pb-10">
               {isEdition && (
                 <p className="text-[11px] font-black uppercase tracking-[0.2em] text-dhe-magenta-light mb-4">
                   {LATEST_EDITION.ordinal} · {LATEST_EDITION.year}
@@ -260,7 +263,7 @@ export function Navbar() {
                       ref={i === 0 ? firstLinkRef : undefined}
                       to={item.to}
                       onClick={() => closeMenu()}
-                      className="block w-full py-3.5 text-base font-display font-black uppercase tracking-widest transition-colors"
+                      className="block w-full py-2.5 text-base font-display font-black uppercase tracking-widest transition-colors"
                       style={{ color: active === item.to ? "#FF6FB5" : "rgba(255, 255, 255, 0.85)" }}
                     >
                       {item.label}

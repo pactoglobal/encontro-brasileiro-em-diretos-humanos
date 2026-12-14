@@ -65,7 +65,7 @@ export function EditionHero({ edition }: { edition: Edition }) {
           <span className="block text-base sm:text-lg tracking-[0.08em] text-white/85 mb-3 normal-case font-bold">
             {edition.fullName} · {edition.year}
           </span>{" "}
-          <span className="block" style={{ fontSize: "clamp(2.5rem, 7vw, 5.5rem)" }}>
+          <span className="block" style={{ fontSize: "clamp(2rem, min(10.5vw, 2.5rem + 3vw), 5.5rem)" }}>
             {edition.theme.split(" ")[0]}
             <br />{" "}
             <span style={{ color: "#E8187A" }}>{edition.theme.split(" ").slice(1).join(" ")}</span>
@@ -85,6 +85,13 @@ export function EditionHero({ edition }: { edition: Edition }) {
 
         <nav aria-label={`Seções da ${edition.ordinal}`}>
           <ul className="flex flex-wrap gap-2">
+            {edition.gallery?.length ? (
+              <li>
+                <Link to={`${edition.path}#galeria`} className="inline-flex items-center min-h-11 px-5 rounded-full bg-white text-dhe-navy text-xs font-bold uppercase tracking-wider">
+                  Ver fotos
+                </Link>
+              </li>
+            ) : null}
             {SECTION_LINKS.filter(({ block }) => edition.blocks.includes(block)).map(({ id, label }) => (
               <li key={id}>
                 <Link
