@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import background from "../assets/encontro/2026/roda.webp";
 import { Countdown } from "./Countdown";
 import { Link } from "../router";
@@ -7,7 +7,6 @@ import {
   LATEST_EDITION,
   NEXT_EDITION,
   nextEditionBadge,
-  nextEditionCta,
 } from "../data/editions";
 
 const spring = (delay: number) => ({ delay, type: "spring" as const, stiffness: 80 });
@@ -17,7 +16,6 @@ const spring = (delay: number) => ({ delay, type: "spring" as const, stiffness: 
  * CTA mudam sozinhos conforme NEXT_EDITION (data/editions.ts).
  */
 export function Hero() {
-  const cta = nextEditionCta();
   const countdownLabel = `Faltam para a ${NEXT_EDITION.ordinal}`;
 
   return (
@@ -81,10 +79,9 @@ export function Hero() {
             transition={spring(0.35)}
             className="flex flex-col sm:flex-row sm:flex-wrap gap-3"
           >
-            <a href={cta.href} target="_blank" rel="noopener noreferrer" className="dhe-btn-primary min-h-11">
-              {cta.label}
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              <span className="sr-only">(abre em nova aba)</span>
+            <a href="#seja-parceiro" className="dhe-btn-primary min-h-11">
+              Seja Patrocinador
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <Link
               to={LATEST_EDITION.path}
