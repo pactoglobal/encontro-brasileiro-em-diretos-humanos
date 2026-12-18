@@ -40,8 +40,7 @@ export function PactoGlobal() {
           </a>
         </div>
 
-        <figure className="lg:col-span-5 relative overflow-hidden rounded-[28px] p-8 sm:p-10 dhe-glass transition-colors duration-300 hover:border-white/25">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#84E079]/15 blur-3xl" />
+        <figure className="lg:col-span-5 rounded-[28px] p-8 sm:p-10 dhe-glass">
           <figcaption className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#84E079]">
             Organizador do Encontro
           </figcaption>
@@ -49,18 +48,18 @@ export function PactoGlobal() {
             src="/identity/logo-pacto-global.png"
             alt="Pacto Global da ONU – Rede Brasil"
             loading="lazy"
-            className="mt-6 h-16 sm:h-20 w-auto object-contain brightness-0 invert"
+            className="mt-6 h-16 w-auto object-contain brightness-0 invert"
           />
-          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
-            <div className="bg-dhe-navy/60 p-5">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-white/70">Princípios universais</dt>
-              <dd className="mt-1 font-display text-4xl font-black text-white">10</dd>
-            </div>
-            <div className="bg-dhe-navy/60 p-5">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-white/70">Objetivos de desenvolvimento</dt>
-              <dd className="mt-1 font-display text-4xl font-black text-[#84E079]">17</dd>
-            </div>
-          </dl>
+          <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
+            <li className="flex items-baseline gap-4 py-4">
+              <span className="font-display text-4xl font-black text-white">10</span>
+              <span className="text-sm text-white/80">Princípios universais</span>
+            </li>
+            <li className="flex items-baseline gap-4 py-4">
+              <span className="font-display text-4xl font-black text-[#84E079]">17</span>
+              <span className="text-sm text-white/80">Objetivos de Desenvolvimento Sustentável</span>
+            </li>
+          </ul>
         </figure>
       </div>
     </section>
