@@ -22,7 +22,7 @@ export function PactoGlobal() {
             tone="dark"
             label="Sobre o Pacto"
             title="Pacto Global da ONU – Rede Brasil"
-            description="O Pacto Global da ONU é a maior iniciativa de sustentabilidade corporativa do mundo. Convoca empresas a alinhar estratégias e operações aos 10 Princípios universais e a impulsionar os 17 Objetivos de Desenvolvimento Sustentável."
+            description="O Pacto Global da ONU é a maior iniciativa de sustentabilidade corporativa do mundo. Convoca empresas a alinhar estratégias e operações aos 10 Princípios universais e a impulsionar os 18 Objetivos de Desenvolvimento Sustentável."
           />
           <p className="text-base text-white/85 leading-relaxed mt-4 max-w-2xl">
             A Rede Brasil organiza o Encontro Brasileiro de Direitos Humanos e Empresas para conectar o setor
