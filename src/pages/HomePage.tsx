@@ -33,13 +33,15 @@ export function HomePage() {
       <About />
       <Deliverables />
 
-      {/* 2 · Sobre a última edição (recap, números, vídeo, speakers, acervo) */}
+      {/* 2 · Última edição: recap, números, vídeo e resultados de comunicação */}
       <LastEdition />
-      <SpeakersShowcase />
-      <EntrepreneurArea />
       {LATEST_EDITION.results && <ResultsBento report={LATEST_EDITION.results} year={LATEST_EDITION.year} />}
 
-      {/* 3 · Chamada curta para parceiros → #seja-parceiro */}
+      {/* 3 · Palestrantes e empreendedores da última edição */}
+      <SpeakersShowcase />
+      <EntrepreneurArea />
+
+      {/* 4 · Chamada curta para parceiros → #seja-parceiro */}
       <PartnerBand />
 
       {/* 5 · Sobre o Pacto + realizadores e correalizadores da 1ª edição */}

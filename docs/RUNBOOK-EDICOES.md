@@ -21,13 +21,14 @@ Padrão oficial de seções para os sites de evento, definido pela comunicação
 | # | Bloco | Componente(s) | Âncora | Observação |
 |---|---|---|---|---|
 | 1 | O que é o evento e o que ele entrega | `Hero`, `About`, `Deliverables` | `#hero`, `#sobre`, `#o-que-entrega` | H1 = marca do evento (não a edição). Selo e CTA leem a fase de `NEXT_EDITION`. |
-| 2 | Sobre a última edição | `LastEdition`, `SpeakersShowcase` (inclui a faixa do acervo `EditionsTimeline`) | `#primeira-edicao`, `#quem-passou` | Tema, data, local, setores, números (derivados ou ocultos), vídeo memória (oculto se null), palestrantes e link para `/edicoes`. |
-| 3 | Chamada para ser parceiro | `PartnerBand` | — | Faixa curta com âncora para `#seja-parceiro`. |
-| 4 | Sobre o Pacto | `PactoGlobal`, `Organizers variant="home"` | `#pacto-global`, `#realizacao` | Pacto Global – Rede Brasil + realizadores, co-realizadores e patrocinadores da edição anterior. |
-| 5 | Galeria | `Gallery` | `#galeria` | Fotos do Encontro atrás de `EDITIONS[n].gallery` (null = oculto). Fotos dos Diálogos em bloco separado e rotulado. |
-| 6 | Redes sociais | `Social` | `#redes` | Oculta enquanto `SOCIAL_LINKS` (`src/data/social.ts`) estiver vazio. |
-| 7 | FAQ | `Faq` | `#faq` | Dados em `src/data/faq.ts`. |
-| 8 | Seja parceiro | `Sponsorship` | `#seja-parceiro` | Por que apoiar + contato de parcerias (mailto) + "Quero ser avisado(a)" como ação secundária. Sem backend. |
+| 2 | Sobre a última edição | `LastEdition`, `ResultsBento` (resultados de comunicação, bento com modal) | `#primeira-edicao`, `#resultados` | Tema, data, local, setores, números (derivados ou ocultos), vídeo memória (oculto se null). Bento de resultados logo após o recap.|
+| 3 | Palestrantes e empreendedores | `SpeakersShowcase` (inclui a faixa do acervo `EditionsTimeline`), `EntrepreneurArea` | `#quem-passou`, `#empreendedores` | Carrossel de palestrantes da última edição, depois a área de empreendedores.
+| 4 | Chamada para ser parceiro | `PartnerBand` | — | Faixa curta com âncora para `#seja-parceiro`. |
+| 5 | Sobre o Pacto | `PactoGlobal`, `Organizers variant="home"` | `#pacto-global`, `#realizacao` | Pacto Global – Rede Brasil + realizadores, co-realizadores e patrocinadores da edição anterior. |
+| 6 | Galeria | `Gallery` | `#galeria` | Fotos do Encontro atrás de `EDITIONS[n].gallery` (null = oculto). Fotos dos Diálogos em bloco separado e rotulado. |
+| 7 | Redes sociais | `Social` | `#redes` | Oculta enquanto `SOCIAL_LINKS` (`src/data/social.ts`) estiver vazio. |
+| 8 | FAQ | `Faq` | `#faq` | Dados em `src/data/faq.ts`. |
+| 9 | Seja parceiro | `Sponsorship` | `#seja-parceiro` | Por que apoiar + contato de parcerias (mailto) + "Quero ser avisado(a)" como ação secundária. Sem backend. |
 | — | Rodapé | `Footer` | — | |
 
 A composição está em `src/pages/HomePage.tsx`; os itens do menu, em `src/components/Navbar.tsx` (`HOME_ITEMS`). Ao adicionar ou remover um bloco, atualize os dois e esta tabela.
