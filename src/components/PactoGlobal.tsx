@@ -56,7 +56,7 @@ export function PactoGlobal() {
               <span className="text-sm text-white/80">Princípios universais</span>
             </li>
             <li className="flex items-baseline gap-4 py-4">
-              <span className="font-display text-4xl font-black text-[#84E079]">17</span>
+              <span className="font-display text-4xl font-black text-[#84E079]">18</span>
               <span className="text-sm text-white/80">Objetivos de Desenvolvimento Sustentável</span>
             </li>
           </ul>
