@@ -1,5 +1,4 @@
-import { ArrowRight, ArrowUpRight, Calendar, CheckCircle2, Hourglass, MapPin } from "lucide-react";
-import { Link } from "../router";
+import { ArrowUpRight, Calendar, CheckCircle2, Hourglass, MapPin } from "lucide-react";
 import {
   EDITIONS,
   NEXT_EDITION,
@@ -65,13 +64,6 @@ function PastEditionCard({ edition, Heading, full }: { edition: Edition; Heading
           )}
         </ul>
         {full && <p className="text-sm text-dhe-text-muted leading-relaxed">{edition.summary}</p>}
-        <Link
-          to={edition.path}
-          className="mt-auto pt-2 inline-flex items-center gap-1.5 min-h-11 text-xs font-black uppercase tracking-wider text-[#B0105C] hover:text-dhe-navy"
-        >
-          Ver a {edition.ordinal}
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </Link>
       </div>
     </li>
   );

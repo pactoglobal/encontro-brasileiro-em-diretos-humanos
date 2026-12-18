@@ -1,7 +1,5 @@
-import { ArrowRight, BookOpen, Landmark, HardHat, Scale, Globe2 } from "lucide-react";
+import { BookOpen, Landmark, HardHat, Scale, Globe2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { Link } from "../router";
-import { LATEST_EDITION } from "../data/editions";
 import { SectionHeader } from "./ui/SectionHeader";
 
 import rodaEncontroImg from "../assets/encontro/2026/roda.webp";
@@ -132,13 +130,6 @@ export function Context() {
             <figcaption className="mt-3 text-xs text-dhe-text-muted">
               Roda de conversa no Encontro de 2026.
             </figcaption>
-            <Link
-              to={`${LATEST_EDITION.path}#galeria`}
-              className="mt-4 inline-flex items-center gap-1.5 min-h-11 text-xs font-black uppercase tracking-wider text-dhe-magenta-ink hover:text-dhe-navy"
-            >
-              Ver fotos do Encontro
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
           </figure>
         </div>
       </div>

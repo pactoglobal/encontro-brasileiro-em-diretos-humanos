@@ -17,7 +17,6 @@ interface NavItem {
 // Ordem = estrutura canônica da home (ler da esquerda para a direita = rolar a página).
 const HOME_ITEMS: NavItem[] = [
   { label: "O Encontro", to: "/#sobre", sections: ["sobre", "o-que-entrega"] },
-  { label: "1ª edição", to: "/#primeira-edicao", sections: ["primeira-edicao"] },
   { label: "Palestrantes", to: "/#quem-passou", sections: ["quem-passou"] },
   { label: "Edições", to: "/edicoes", sections: [] },
   { label: "Contexto", to: "/#contexto", sections: ["contexto"] },

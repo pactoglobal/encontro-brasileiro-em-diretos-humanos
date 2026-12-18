@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 import { LATEST_EDITION, type Edition, type GalleryImage } from "../data/editions";
-import { Link } from "../router";
 import { SectionHeader } from "./ui/SectionHeader";
 
 function PhotoGrid({ images, preview = false, captions = false }: { images: GalleryImage[]; preview?: boolean; captions?: boolean }) {
@@ -62,11 +61,6 @@ export function Gallery({ edition }: { edition?: Edition }) {
           <div>
             <h3 className="text-xl sm:text-2xl font-display font-black mb-5">{current.venue ? `${current.venue.name} · ${current.date}` : current.date}</h3>
             <PhotoGrid key={current.slug} images={photos} preview={!edition} />
-            {!edition && (
-              <Link to={`${current.path}#galeria`} className="inline-flex items-center gap-2 mt-4 min-h-11 font-bold text-dhe-magenta-ink">
-                Ver as {photos.length} fotos do Encontro <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            )}
           </div>
         )}
       </div>

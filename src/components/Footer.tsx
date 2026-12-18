@@ -1,5 +1,5 @@
 import { Link } from "../router";
-import { EDITIONS, NEXT_EDITION, ORGANIZER, nextEditionBadge, nextEditionStatusLabel } from "../data/editions";
+import { NEXT_EDITION, ORGANIZER, nextEditionBadge, nextEditionStatusLabel } from "../data/editions";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -33,13 +33,6 @@ export function Footer() {
                     Todas as edições
                   </Link>
                 </li>
-                {EDITIONS.map((edition) => (
-                  <li key={edition.slug}>
-                    <Link to={edition.path} className="inline-flex items-center min-h-11 underline-offset-4 hover:underline">
-                      {edition.ordinal} ({edition.year})
-                    </Link>
-                  </li>
-                ))}
                 <li>
                   <a href={NEXT_EDITION.interestUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 underline-offset-4 hover:underline">
                     Receber novidades<span className="sr-only"> (abre em nova aba)</span>

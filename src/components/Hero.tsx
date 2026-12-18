@@ -2,9 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import background from "../assets/encontro/2026/roda.webp";
 import { Countdown } from "./Countdown";
-import { Link } from "../router";
 import {
-  LATEST_EDITION,
   NEXT_EDITION,
   nextEditionBadge,
 } from "../data/editions";
@@ -83,13 +81,6 @@ export function Hero() {
               Seja Patrocinador
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
-            <Link
-              to={LATEST_EDITION.path}
-              className="inline-flex items-center justify-center gap-2 min-h-11 whitespace-nowrap px-6 sm:px-8 py-3.5 rounded-full border border-white/30 bg-white/10 backdrop-blur-md text-white text-xs font-bold uppercase tracking-[0.1em] transition-colors duration-300 hover:bg-white/20 hover:border-white/50"
-            >
-              Reviver a {LATEST_EDITION.ordinal}
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
           </motion.div>
         </div>
 

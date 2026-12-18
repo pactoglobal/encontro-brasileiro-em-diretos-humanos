@@ -69,12 +69,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     link: { label: "Registrar interesse", href: NEXT_EDITION.interestUrl, external: true },
   },
   {
-    id: "palestrantes-1a-edicao",
-    question: `Onde vejo os palestrantes e os registros da ${LATEST_EDITION.ordinal}?`,
-    answer: `A página da ${LATEST_EDITION.ordinal} (${LATEST_EDITION.date}) reúne os palestrantes, a Área Empreendedora, os Diálogos que antecederam o Encontro e os números do evento.`,
-    link: { label: `Abrir a página da ${LATEST_EDITION.ordinal}`, href: LATEST_EDITION.path, external: false },
-  },
-  {
     id: "imprensa",
     question: "Sou da imprensa. Com quem falo?",
     // TODO(comunicação): confirmar um contato de imprensa dedicado.
