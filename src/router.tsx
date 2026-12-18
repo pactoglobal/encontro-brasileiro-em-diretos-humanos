@@ -19,7 +19,7 @@ const SCROLL_POLL_ATTEMPTS = 30;
 
 import { EDITIONS } from "./data/editions";
 
-export const ROUTES = ["/", "/edicoes"] as const;
+export const ROUTES = ["/"] as const;
 export type RoutePath = string;
 
 /** Remove barra final e normaliza caixa: "/2026/" → "/2026". */

@@ -25,7 +25,6 @@
 
 ## Páginas
 - Início: https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/
-- Edições (acervo): https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/edicoes
 - 1ª edição (2026): https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/2026
 - Documentação completa: https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/llms-full.txt
 

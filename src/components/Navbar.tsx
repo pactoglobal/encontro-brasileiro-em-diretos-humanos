@@ -18,7 +18,6 @@ interface NavItem {
 const HOME_ITEMS: NavItem[] = [
   { label: "O Encontro", to: "/#sobre", sections: ["sobre", "o-que-entrega"] },
   { label: "Palestrantes", to: "/#quem-passou", sections: ["quem-passou"] },
-  { label: "Edições", to: "/edicoes", sections: [] },
   { label: "Contexto", to: "/#contexto", sections: ["contexto"] },
   { label: "Pacto Global", to: "/#pacto-global", sections: ["pacto-global", "realizacao"] },
   ...(HAS_GALLERY ? [{ label: "Galeria", to: "/#galeria", sections: ["galeria"] }] : []),
@@ -27,7 +26,6 @@ const HOME_ITEMS: NavItem[] = [
 ];
 
 const EDITION_ITEMS: NavItem[] = [
-  { label: "Edições", to: "/edicoes", sections: [] },
   { label: "Galeria", to: `${LATEST_EDITION.path}#galeria`, sections: ["galeria"] },
   { label: "Palestrantes", to: `${LATEST_EDITION.path}#atracoes`, sections: ["atracoes"] },
   { label: "Empreendedores", to: `${LATEST_EDITION.path}#empreendedores`, sections: ["empreendedores"] },
@@ -154,18 +152,6 @@ export function Navbar() {
                   style={{ height: scrolled ? "30px" : "33px", filter: scrolled ? "none" : "brightness(0) invert(1)" }}
                 />
               </Link>
-              {isEdition && (
-                <Link
-                  to="/edicoes"
-                  className="hidden sm:inline-flex items-center min-h-9 px-3 whitespace-nowrap rounded-full text-[10px] font-extrabold uppercase tracking-[0.12em] border transition-colors"
-                  style={{
-                    color: scrolled ? "#0C2540" : "#FFFFFF",
-                    borderColor: scrolled ? "rgba(12,37,64,0.2)" : "rgba(255,255,255,0.3)",
-                  }}
-                >
-                  {LATEST_EDITION.ordinal} · {LATEST_EDITION.year}
-                </Link>
-              )}
             </div>
 
             {/* Links (desktop) */}

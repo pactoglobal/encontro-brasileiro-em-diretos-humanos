@@ -1,4 +1,3 @@
-import { Link } from "../router";
 import { NEXT_EDITION, ORGANIZER, nextEditionBadge, nextEditionStatusLabel } from "../data/editions";
 
 export function Footer() {
@@ -26,13 +25,8 @@ export function Footer() {
               {nextEditionBadge()} · {nextEditionStatusLabel()}
             </p>
             <p className="text-xs text-white/80 mb-2">Organização: {ORGANIZER}</p>
-            <nav aria-label="Acervo de edições">
+            <nav aria-label="Links do Encontro">
               <ul className="flex flex-wrap justify-center sm:justify-end gap-x-4 text-xs">
-                <li>
-                  <Link to="/edicoes" className="inline-flex items-center min-h-11 underline-offset-4 hover:underline">
-                    Todas as edições
-                  </Link>
-                </li>
                 <li>
                   <a href={NEXT_EDITION.interestUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 underline-offset-4 hover:underline">
                     Receber novidades<span className="sr-only"> (abre em nova aba)</span>

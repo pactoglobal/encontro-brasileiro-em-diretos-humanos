@@ -4,7 +4,6 @@ import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { CookieBanner } from "./components/CookieBanner";
 import { HomePage } from "./pages/HomePage";
-import { EditionsPage } from "./pages/EditionsPage";
 import { EditionPage } from "./pages/EditionPage";
 import { EDITIONS } from "./data/editions";
 import { hashToId, installHistoryScroll, matchRoute, navigate, scrollToHash, usePath } from "./router";
@@ -58,7 +57,6 @@ function useInitialRouting(): void {
 
 function CurrentPage() {
   const route = matchRoute(usePath());
-  if (route === "/edicoes") return <EditionsPage />;
   const edition = EDITIONS.find((item) => item.path === route);
   if (edition) return <EditionPage edition={edition} />;
   return <HomePage />;

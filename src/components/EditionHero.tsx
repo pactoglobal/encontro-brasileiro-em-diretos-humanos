@@ -34,7 +34,7 @@ export function EditionHero({ edition }: { edition: Edition }) {
       </div>
 
       <div className="dhe-container relative z-10">
-        <Breadcrumb items={[{ label: "Início", to: "/" }, { label: "Edições", to: "/edicoes" }, { label: String(edition.year) }]} />
+        <Breadcrumb items={[{ label: "Início", to: "/" }, { label: String(edition.year) }]} />
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
