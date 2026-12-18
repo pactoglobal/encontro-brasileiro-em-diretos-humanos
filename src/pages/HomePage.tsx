@@ -4,7 +4,7 @@ import { Deliverables } from "../components/Deliverables";
 import { LastEdition } from "../components/LastEdition";
 import { SpeakersShowcase } from "../components/SpeakersShowcase";
 import { EntrepreneurArea } from "../components/EntrepreneurArea";
-import { CommunicationResults } from "../components/CommunicationResults";
+import { ResultsBento } from "../components/ResultsBento";
 import { PactoGlobal } from "../components/PactoGlobal";
 import { Organizers } from "../components/Organizers";
 import { Gallery } from "../components/Gallery";
@@ -32,10 +32,10 @@ export function HomePage() {
       <Deliverables />
 
       {/* 2 · Sobre a última edição (recap, números, vídeo, speakers, acervo) */}
-      <LastEdition showResults />
+      <LastEdition />
       <SpeakersShowcase />
       <EntrepreneurArea />
-      {LATEST_EDITION.results && <CommunicationResults report={LATEST_EDITION.results} year={LATEST_EDITION.year} />}
+      {LATEST_EDITION.results && <ResultsBento report={LATEST_EDITION.results} year={LATEST_EDITION.year} />}
 
       {/* 5 · Sobre o Pacto + realizadores e correalizadores da 1ª edição */}
       <PactoGlobal />

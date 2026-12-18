@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Calendar, Clock, MapPin } from "lucide-react";
 import { Link } from "../router";
-import { CommunicationResults } from "./CommunicationResults";
 import { MemoryVideo } from "./MemoryVideo";
 import { AUDIENCE_SECTORS, LATEST_EDITION, type Edition } from "../data/editions";
 import { SectionHeader } from "./ui/SectionHeader";
@@ -32,7 +31,7 @@ function EditionNumbers({ numbers }: { numbers: NonNullable<Edition["numbers"]> 
 }
 
 /** Recap da última edição realizada. Blocos com dado null não aparecem. */
-export function LastEdition({ edition = LATEST_EDITION, showResults = false }: { edition?: Edition; showResults?: boolean }) {
+export function LastEdition({ edition = LATEST_EDITION }: { edition?: Edition }) {
   const meta = [
     { Icon: Calendar, text: edition.date },
     { Icon: Clock, text: edition.time },
@@ -115,16 +114,12 @@ export function LastEdition({ edition = LATEST_EDITION, showResults = false }: {
             <h3 className="sr-only">A {edition.ordinal} em números</h3>
             <EditionNumbers numbers={edition.numbers} />
             <p className="mt-3 text-xs text-white/60">Fonte: relatório pós-evento do Encontro, {edition.year}.</p>
-            {edition.results && !showResults && (
+            {edition.results && (
               <Link to="/#resultados" className="inline-flex items-center min-h-11 gap-2 mt-2 text-sm text-white font-bold underline underline-offset-4">
                 Ver resultados de comunicação <span aria-hidden="true">→</span>
               </Link>
             )}
           </div>
-        )}
-
-        {showResults && edition.results && (
-          <CommunicationResults report={edition.results} year={edition.year} embedded />
         )}
 
         {edition.highlights && edition.highlights.length > 0 && (

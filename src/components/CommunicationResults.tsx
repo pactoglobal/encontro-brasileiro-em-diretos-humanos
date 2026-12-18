@@ -6,10 +6,10 @@ export function CommunicationResults({ report, year, embedded = false }: { repor
   const maximum = Math.max(1, ...social.counts.map(({ value }) => value));
 
   return (
-    <section id="resultados" aria-labelledby="resultados-title" className={embedded ? "text-dhe-text-main" : "bg-[#F1EFEA] py-16 lg:py-20"}>
+    <section aria-labelledby="resultados-dialog-title" className={embedded ? "text-dhe-text-main" : "bg-[#F1EFEA] py-16 lg:py-20"}>
       <div className={embedded ? undefined : "dhe-container"}>
         <SectionHeader
-          id="resultados-title"
+          id="resultados-dialog-title"
           tone={embedded ? "dark" : "light"}
           label={`Resultados de ${year}`}
           title={<span className="text-balance">Redes sociais, site e imprensa</span>}
