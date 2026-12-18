@@ -25,11 +25,17 @@ export function NextEditionCta() {
               Dúvidas: <a href={`mailto:${RSVP_EMAIL}`} className="underline underline-offset-2">{RSVP_EMAIL}</a>
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <a href={cta.href} target="_blank" rel="noopener noreferrer" className="dhe-btn-primary min-h-11">
-                {cta.label}
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                <span className="sr-only">(abre em nova aba)</span>
-              </a>
+              {cta.href.startsWith("#") ? (
+                <a href={cta.href} className="dhe-btn-primary min-h-11">
+                  {cta.label}
+                </a>
+              ) : (
+                <a href={cta.href} target="_blank" rel="noopener noreferrer" className="dhe-btn-primary min-h-11">
+                  {cta.label}
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  <span className="sr-only">(abre em nova aba)</span>
+                </a>
+              )}
             </div>
           </div>
         </div>

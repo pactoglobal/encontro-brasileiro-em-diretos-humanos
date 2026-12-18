@@ -60,7 +60,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "proxima-edicao",
     question: `Quando e onde será a ${NEXT_EDITION.ordinal}?`,
     answer: nextEditionAnswer(),
-    link: { label: "Quero ser avisado(a)", href: NEXT_EDITION.interestUrl, external: true },
+    link: { label: "Seja patrocinador", href: "#seja-parceiro", external: false },
   },
   {
     id: "como-participar",

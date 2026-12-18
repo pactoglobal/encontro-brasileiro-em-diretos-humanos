@@ -220,8 +220,10 @@ export interface PhaseCta {
 
 /** CTA principal do site conforme a fase da próxima edição. */
 export function nextEditionCta(edition: NextEdition = NEXT_EDITION): PhaseCta {
-  const label = edition.status === "inscricoes-abertas" ? "Inscreva-se" : "Quero ser avisado(a)";
-  return { label, href: edition.interestUrl };
+  if (edition.status === "inscricoes-abertas") {
+    return { label: "Inscreva-se", href: edition.interestUrl };
+  }
+  return { label: "Seja patrocinador", href: "#seja-parceiro" };
 }
 
 /**
