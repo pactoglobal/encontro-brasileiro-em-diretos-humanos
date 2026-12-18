@@ -18,7 +18,6 @@ interface NavItem {
 const HOME_ITEMS: NavItem[] = [
   { label: "O Encontro", to: "/#sobre", sections: ["sobre", "o-que-entrega"] },
   { label: "Palestrantes", to: "/#quem-passou", sections: ["quem-passou"] },
-  { label: "Contexto", to: "/#contexto", sections: ["contexto"] },
   { label: "Pacto Global", to: "/#pacto-global", sections: ["pacto-global", "realizacao"] },
   ...(HAS_GALLERY ? [{ label: "Galeria", to: "/#galeria", sections: ["galeria"] }] : []),
   ...(HAS_SOCIAL ? [{ label: "Redes", to: "/#redes", sections: ["redes"] }] : []),
