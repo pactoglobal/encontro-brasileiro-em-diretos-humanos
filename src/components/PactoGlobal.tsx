@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "./ui/SectionHeader";
 
-const PILLARS = ["Direitos Humanos", "Trabalho", "Meio Ambiente", "Anticorrupção"];
 
 /** Seção dedicada ao Pacto Global da ONU – Rede Brasil, organizador do Encontro. */
 export function PactoGlobal() {
@@ -48,14 +47,6 @@ export function PactoGlobal() {
             loading="lazy"
             className="h-12 w-auto object-contain brightness-0 invert mb-8"
           />
-          <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-white/75 mb-4">Os 10 Princípios cobrem</h3>
-          <ul className="grid grid-cols-2 gap-3">
-            {PILLARS.map((pillar) => (
-              <li key={pillar} className="rounded-xl px-4 py-3 bg-white/[0.06] border border-white/10 text-sm font-bold text-white">
-                {pillar}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

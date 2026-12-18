@@ -3,7 +3,6 @@ import { About } from "../components/About";
 import { Deliverables } from "../components/Deliverables";
 import { LastEdition } from "../components/LastEdition";
 import { SpeakersShowcase } from "../components/SpeakersShowcase";
-import { Context } from "../components/Context";
 import { PactoGlobal } from "../components/PactoGlobal";
 import { Organizers } from "../components/Organizers";
 import { Gallery } from "../components/Gallery";
@@ -33,9 +32,6 @@ export function HomePage() {
       {/* 2 · Sobre a última edição (recap, números, vídeo, speakers, acervo) */}
       <LastEdition showResults />
       <SpeakersShowcase />
-
-      {/* 4 · Contexto: marcos internacionais + Diálogos */}
-      <Context />
 
       {/* 5 · Sobre o Pacto + realizadores e correalizadores da 1ª edição */}
       <PactoGlobal />
