@@ -4,21 +4,17 @@ import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { CookieBanner } from "./components/CookieBanner";
 import { HomePage } from "./pages/HomePage";
-import { EditionPage } from "./pages/EditionPage";
-import { EDITIONS } from "./data/editions";
-import { hashToId, installHistoryScroll, matchRoute, navigate, scrollToHash, usePath } from "./router";
+import { hashToId, installHistoryScroll, matchRoute, navigate, scrollToHash } from "./router";
 
 /**
  * Links antigos da landing pré-evento usavam "#/secao" numa página única.
- * Seções que viraram acervo agora moram em /2026; as demais seguem na home.
+ * Todas as seções agora moram na home.
  */
 const LEGACY_HASH_TARGETS: Record<string, string> = {
-  palestrantes: "/2026#atracoes",
-  empreendedores: "/2026#empreendedores",
-  dialogos: "/2026#dialogos",
-  local: "/2026#local",
-  atracoes: "/2026#atracoes",
-  organizadores: "/2026#organizadores",
+  palestrantes: "/#quem-passou",
+  empreendedores: "/#empreendedores",
+  atracoes: "/#quem-passou",
+  organizadores: "/#realizacao",
   sobre: "/#sobre",
   patrocinio: "/#realizacao",
   "seja-parceiro": "/#realizacao",
@@ -56,9 +52,6 @@ function useInitialRouting(): void {
 }
 
 function CurrentPage() {
-  const route = matchRoute(usePath());
-  const edition = EDITIONS.find((item) => item.path === route);
-  if (edition) return <EditionPage edition={edition} />;
   return <HomePage />;
 }
 

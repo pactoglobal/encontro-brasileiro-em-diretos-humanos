@@ -94,9 +94,9 @@ export function LastEdition({ edition = LATEST_EDITION, showResults = false }: {
 
           {edition.coverImage && (
             <Link
-              to={edition.path}
+              to="/#galeria"
               className="lg:col-span-5 group block rounded-3xl overflow-hidden border border-white/10 shadow-2xl"
-              aria-label={`Abrir a página da ${edition.ordinal}`}
+              aria-label={`Ver as fotos do ${edition.ordinal}`}
             >
               <img
                 src={edition.coverImage.src}
@@ -116,7 +116,7 @@ export function LastEdition({ edition = LATEST_EDITION, showResults = false }: {
             <EditionNumbers numbers={edition.numbers} />
             <p className="mt-3 text-xs text-white/60">Fonte: relatório pós-evento do Encontro, {edition.year}.</p>
             {edition.results && !showResults && (
-              <Link to={`${edition.path}#resultados`} className="inline-flex items-center min-h-11 gap-2 mt-2 text-sm text-white font-bold underline underline-offset-4">
+              <Link to="/#resultados" className="inline-flex items-center min-h-11 gap-2 mt-2 text-sm text-white font-bold underline underline-offset-4">
                 Ver resultados de comunicação <span aria-hidden="true">→</span>
               </Link>
             )}
@@ -146,7 +146,7 @@ export function LastEdition({ edition = LATEST_EDITION, showResults = false }: {
 
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            to={`${edition.path}#atracoes`}
+            to="/#quem-passou"
             className="inline-flex items-center justify-center gap-2 min-h-11 whitespace-nowrap px-6 sm:px-8 py-3.5 rounded-full border border-white/30 text-white text-xs font-bold uppercase tracking-[0.1em] transition-colors hover:bg-white/10"
           >
             Ver palestrantes

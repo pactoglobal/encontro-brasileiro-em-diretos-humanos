@@ -3,13 +3,15 @@ import { About } from "../components/About";
 import { Deliverables } from "../components/Deliverables";
 import { LastEdition } from "../components/LastEdition";
 import { SpeakersShowcase } from "../components/SpeakersShowcase";
+import { EntrepreneurArea } from "../components/EntrepreneurArea";
+import { CommunicationResults } from "../components/CommunicationResults";
 import { PactoGlobal } from "../components/PactoGlobal";
 import { Organizers } from "../components/Organizers";
 import { Gallery } from "../components/Gallery";
 import { Social } from "../components/Social";
 import { Faq } from "../components/Faq";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
-import { EVENT_BRAND, NEXT_EDITION, ORGANIZER } from "../data/editions";
+import { EVENT_BRAND, LATEST_EDITION, NEXT_EDITION, ORGANIZER } from "../data/editions";
 
 /**
  * Home perene — ESTRUTURA CANÔNICA dos sites de evento (definida pela
@@ -32,6 +34,8 @@ export function HomePage() {
       {/* 2 · Sobre a última edição (recap, números, vídeo, speakers, acervo) */}
       <LastEdition showResults />
       <SpeakersShowcase />
+      <EntrepreneurArea />
+      {LATEST_EDITION.results && <CommunicationResults report={LATEST_EDITION.results} year={LATEST_EDITION.year} />}
 
       {/* 5 · Sobre o Pacto + realizadores e correalizadores da 1ª edição */}
       <PactoGlobal />

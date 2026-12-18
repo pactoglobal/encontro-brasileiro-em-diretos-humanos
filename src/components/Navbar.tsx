@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, matchRoute, usePath } from "../router";
-import { LATEST_EDITION, nextEditionCta } from "../data/editions";
+import { nextEditionCta } from "../data/editions";
 import { HAS_GALLERY } from "../data/gallery";
 import { HAS_SOCIAL } from "../data/social";
 
@@ -23,13 +23,6 @@ const HOME_ITEMS: NavItem[] = [
   ...(HAS_GALLERY ? [{ label: "Galeria", to: "/#galeria", sections: ["galeria"] }] : []),
   ...(HAS_SOCIAL ? [{ label: "Redes", to: "/#redes", sections: ["redes"] }] : []),
   { label: "FAQ", to: "/#faq", sections: ["faq"] },
-];
-
-const EDITION_ITEMS: NavItem[] = [
-  { label: "Galeria", to: `${LATEST_EDITION.path}#galeria`, sections: ["galeria"] },
-  { label: "Palestrantes", to: `${LATEST_EDITION.path}#atracoes`, sections: ["atracoes"] },
-  { label: "Empreendedores", to: `${LATEST_EDITION.path}#empreendedores`, sections: ["empreendedores"] },
-  { label: "Realização", to: `${LATEST_EDITION.path}#organizadores`, sections: ["organizadores"] },
 ];
 
 const ACTIVE_OFFSET = 140;
@@ -70,8 +63,7 @@ function useActiveSection(items: NavItem[]): string | null {
 
 export function Navbar() {
   const route = matchRoute(usePath()) ?? "/";
-  const isEdition = route === LATEST_EDITION.path;
-  const items = isEdition ? EDITION_ITEMS : HOME_ITEMS;
+  const items = HOME_ITEMS;
   const cta = nextEditionCta();
 
   const [scrolled, setScrolled] = useState(false);
@@ -234,11 +226,6 @@ export function Navbar() {
           >
             <div className="absolute inset-0 bg-[#0C2540]/92 backdrop-blur-2xl" onClick={() => closeMenu()} aria-hidden="true" />
             <nav aria-label="Menu" className="relative z-10 flex flex-col items-center justify-start h-full px-5 overflow-y-auto pt-24 pb-10">
-              {isEdition && (
-                <p className="text-[11px] font-black uppercase tracking-[0.2em] text-dhe-magenta-light mb-4">
-                  {LATEST_EDITION.ordinal} · {LATEST_EDITION.year}
-                </p>
-              )}
               <ul className="flex flex-col items-center gap-1 mb-8 w-full max-w-xs">
                 {items.map((item, i) => (
                   <li key={item.to} className="w-full text-center">
@@ -253,13 +240,6 @@ export function Navbar() {
                     </Link>
                   </li>
                 ))}
-                {isEdition && (
-                  <li className="w-full text-center">
-                    <Link to="/" onClick={() => closeMenu()} className="block w-full py-3.5 text-sm font-bold uppercase tracking-widest text-white/75">
-                      Voltar ao início
-                    </Link>
-                  </li>
-                )}
               </ul>
               <a
                 href={cta.href}

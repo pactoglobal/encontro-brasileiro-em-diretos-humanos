@@ -16,7 +16,6 @@
 - **Tema**: Pluralidade que Constrói
 - **Data**: 04 de agosto de 2026, das 09h00 às 20h00 (horário de Brasília)
 - **Programação**: 13 sessões de conteúdo (abertura, 6 painéis, 5 rodas de conversa e 1 bate-papo), Área Empreendedora e programação cultural
-- **Página da edição**: https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/2026
 
 ## Objetivos e eixos
 1. **Diálogo multiator**: empresas, sociedade civil, poder público, academia, organismos internacionais e titulares de direitos.
@@ -25,7 +24,6 @@
 
 ## Páginas
 - Início: https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/
-- 1ª edição (2026): https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/2026
 - Documentação completa: https://encontrobrasileirodedireitoshumanos.pactoglobal.org.br/llms-full.txt
 
 ## Contato

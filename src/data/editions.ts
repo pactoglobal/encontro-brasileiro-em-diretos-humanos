@@ -83,7 +83,7 @@ export interface GalleryImage {
 export type EditionBlock = "entrepreneurs" | "attractions" | "dialogues" | "venue" | "organizers";
 
 export interface Edition {
-  /** Segmento da URL: "/2026". */
+  /** Segmento da URL (identificador da edição; não é uma página). */
   slug: string;
   path: string;
   ordinal: string;

@@ -17,7 +17,6 @@ const HEADER_OFFSET = 96;
 const SCROLL_POLL_MS = 100;
 const SCROLL_POLL_ATTEMPTS = 30;
 
-import { EDITIONS } from "./data/editions";
 
 export const ROUTES = ["/"] as const;
 export type RoutePath = string;
@@ -28,11 +27,10 @@ export function normalizePath(pathname: string): string {
   return trimmed === "" ? "/" : trimmed;
 }
 
-/** Rota conhecida (fixa ou de uma edição em EDITIONS) ou null — a UI trata null como home. */
+/** Rota conhecida ou null — a UI trata null como home. */
 export function matchRoute(pathname: string): RoutePath | null {
   const path = normalizePath(pathname);
-  if ((ROUTES as readonly string[]).includes(path)) return path;
-  return EDITIONS.some((edition) => edition.path === path) ? path : null;
+  return (ROUTES as readonly string[]).includes(path) ? path : null;
 }
 
 /** "#/programacao" ou "#programacao" → "programacao". */
