@@ -96,7 +96,8 @@ export interface Edition {
   startsAt: string;
   endsAt: string;
   time: string;
-  venue: Venue;
+  /** Local do Encontro realizado; null = não exibido no site. */
+  venue: Venue | null;
   status: EditionStatus;
   summary: string;
   /** Blocos de conteúdo desta edição (palestrantes, diálogos etc.). Edição nova começa vazia. */
@@ -150,16 +151,12 @@ export const EDITIONS: Edition[] = [
     startsAt: "2026-08-04T09:00:00-03:00",
     endsAt: "2026-08-04T20:00:00-03:00",
     time: "09h00 às 20h00",
-    venue: {
-      name: "Cinemateca Brasileira",
-      city: "São Paulo – SP",
-      address: "Largo Senador Raul Cardoso, 207 – Vila Clementino",
-    },
+    venue: null,
     status: "realizada",
     summary:
-      "A primeira edição reuniu empresas, sociedade civil, poder público, academia, organismos internacionais e titulares de direitos na Cinemateca Brasileira para debater conduta empresarial responsável a partir do tema Pluralidade que Constrói.",
+      "A primeira edição reuniu empresas, sociedade civil, poder público, academia, organismos internacionais e titulares de direitos para debater conduta empresarial responsável a partir do tema Pluralidade que Constrói.",
     results: RESULTS_2026,
-    blocks: ["entrepreneurs", "attractions", "dialogues", "venue", "organizers"],
+    blocks: ["entrepreneurs", "attractions", "dialogues", "organizers"],
     // Grandes números do relatório pós-evento (apresentação NPS 2026). Não dependem da programação.
     numbers: [
       { value: 500, label: "pessoas no público", source: "Relatório NPS 2026, Encontro DH&E (slide 32)" },

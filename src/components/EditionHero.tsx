@@ -8,7 +8,6 @@ import { Breadcrumb } from "./ui/Breadcrumb";
 const SECTION_LINKS: { id: string; label: string; block: EditionBlock }[] = [
   { id: "atracoes", label: "Palestrantes", block: "attractions" },
   { id: "empreendedores", label: "Empreendedores", block: "entrepreneurs" },
-  { id: "local", label: "Local", block: "venue" },
 ];
 
 /** Abertura da página de uma edição realizada: selo, trilha e tema. */
@@ -16,7 +15,7 @@ export function EditionHero({ edition }: { edition: Edition }) {
   const meta = [
     { Icon: Calendar, text: edition.date },
     { Icon: Clock, text: edition.time },
-    { Icon: MapPin, text: `${edition.venue.name} · ${edition.venue.address ?? edition.venue.city}` },
+    ...(edition.venue ? [{ Icon: MapPin, text: `${edition.venue.name} · ${edition.venue.address ?? edition.venue.city}` }] : []),
   ];
 
   return (
@@ -48,9 +47,10 @@ export function EditionHero({ edition }: { edition: Edition }) {
             Edição realizada <span aria-hidden="true" className="text-white/50">·</span>
           </span>
           <span className="whitespace-nowrap">
-            {edition.date} <span aria-hidden="true" className="text-white/50">·</span>
+            {edition.date}
+            {edition.venue && <> <span aria-hidden="true" className="text-white/50">·</span></>}
           </span>
-          <span className="whitespace-nowrap">{edition.venue.name}</span>
+          {edition.venue && <span className="whitespace-nowrap">{edition.venue.name}</span>}
         </motion.p>
 
         <motion.h1

@@ -58,9 +58,11 @@ function PastEditionCard({ edition, Heading, full }: { edition: Edition; Heading
           <li className="inline-flex items-center gap-2">
             <Calendar className="w-4 h-4 text-dhe-magenta" aria-hidden="true" /> {edition.date}
           </li>
-          <li className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-dhe-magenta" aria-hidden="true" /> {edition.venue.name} · {edition.venue.city}
-          </li>
+          {edition.venue && (
+            <li className="flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-dhe-magenta" aria-hidden="true" /> {edition.venue.name} · {edition.venue.city}
+            </li>
+          )}
         </ul>
         {full && <p className="text-sm text-dhe-text-muted leading-relaxed">{edition.summary}</p>}
         <Link

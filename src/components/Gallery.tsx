@@ -60,7 +60,7 @@ export function Gallery({ edition }: { edition?: Edition }) {
         <SectionHeader id="galeria-title" label="Galeria" title={edition ? `A ${edition.ordinal} em fotos` : "Registros da jornada"} />
         {photos && photos.length > 0 && (
           <div>
-            <h3 className="text-xl sm:text-2xl font-display font-black mb-5">{current.venue.name} · {current.date}</h3>
+            <h3 className="text-xl sm:text-2xl font-display font-black mb-5">{current.venue ? `${current.venue.name} · ${current.date}` : current.date}</h3>
             <PhotoGrid key={current.slug} images={photos} preview={!edition} />
             {!edition && (
               <Link to={`${current.path}#galeria`} className="inline-flex items-center gap-2 mt-4 min-h-11 font-bold text-dhe-magenta-ink">

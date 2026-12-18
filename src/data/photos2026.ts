@@ -12,9 +12,9 @@ import artesanato from "../assets/encontro/2026/artesanato.webp";
 import participantes from "../assets/encontro/2026/participantes.webp";
 import type { GalleryImage } from "./editions";
 
-// Fotografias do Encontro na Cinemateca. Relatório NPS 2026, slides 32 a 34.
+// Fotografias do Encontro de 2026. Relatório NPS 2026, slides 32 a 34.
 export const PHOTOS_2026: GalleryImage[] = [
-  { src: roda, alt: "Roda de conversa nos arcos da Cinemateca Brasileira", credit: null },
+  { src: roda, alt: "Roda de conversa no Encontro de 2026", credit: null },
   { src: painel, alt: "Painel sobre empresas e direitos humanos no auditório", credit: null },
   { src: feira, alt: "Expositora apresenta peças de vestuário na feira de empreendedorismo", credit: null },
   { src: musica, alt: "Apresentação musical no palco do Encontro", credit: null },

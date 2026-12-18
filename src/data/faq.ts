@@ -71,7 +71,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "palestrantes-1a-edicao",
     question: `Onde vejo os palestrantes e os registros da ${LATEST_EDITION.ordinal}?`,
-    answer: `A página da ${LATEST_EDITION.ordinal} (${LATEST_EDITION.date}, ${LATEST_EDITION.venue.name}) reúne os palestrantes, a Área Empreendedora, os Diálogos que antecederam o Encontro e os números do evento.`,
+    answer: `A página da ${LATEST_EDITION.ordinal} (${LATEST_EDITION.date}) reúne os palestrantes, a Área Empreendedora, os Diálogos que antecederam o Encontro e os números do evento.`,
     link: { label: `Abrir a página da ${LATEST_EDITION.ordinal}`, href: LATEST_EDITION.path, external: false },
   },
   {

@@ -36,7 +36,7 @@ export function LastEdition({ edition = LATEST_EDITION, showResults = false }: {
   const meta = [
     { Icon: Calendar, text: edition.date },
     { Icon: Clock, text: edition.time },
-    { Icon: MapPin, text: `${edition.venue.name} · ${edition.venue.city}` },
+    ...(edition.venue ? [{ Icon: MapPin, text: `${edition.venue.name} · ${edition.venue.city}` }] : []),
   ];
 
   return (

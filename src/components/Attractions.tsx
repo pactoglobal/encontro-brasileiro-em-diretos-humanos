@@ -208,7 +208,7 @@ export function Attractions({ id = "atracoes" }: { id?: string }) {
               Palestrantes do Encontro
             </h2>
             <p className="text-base text-dhe-text-muted mt-2 max-w-2xl">
-              Conheça algumas das vozes que participaram dos debates na Cinemateca Brasileira.
+              Conheça algumas das vozes que participaram dos debates do Encontro.
             </p>
           </div>
           <div className="flex gap-3 shrink-0">

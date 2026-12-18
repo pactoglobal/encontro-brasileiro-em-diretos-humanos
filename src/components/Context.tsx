@@ -130,7 +130,7 @@ export function Context() {
               className="w-full aspect-[4/3] object-cover rounded-3xl shadow-xl"
             />
             <figcaption className="mt-3 text-xs text-dhe-text-muted">
-              Roda de conversa no Encontro de 2026, na Cinemateca Brasileira.
+              Roda de conversa no Encontro de 2026.
             </figcaption>
             <Link
               to={`${LATEST_EDITION.path}#galeria`}

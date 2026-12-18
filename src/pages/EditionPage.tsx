@@ -4,7 +4,6 @@ import { EditionHero } from "../components/EditionHero";
 import { LastEdition } from "../components/LastEdition";
 import { EntrepreneurArea } from "../components/EntrepreneurArea";
 import { Attractions } from "../components/Attractions";
-import { Venue } from "../components/Venue";
 import { Organizers } from "../components/Organizers";
 import { NextEditionCta } from "../components/NextEditionCta";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
@@ -19,7 +18,7 @@ import { ORGANIZER, type Edition, type EditionBlock } from "../data/editions";
 export function EditionPage({ edition }: { edition: Edition }) {
   useDocumentMeta({
     title: `${edition.fullName} (${edition.year}) · ${edition.theme} | ${ORGANIZER}`,
-    description: `${edition.fullName}: ${edition.date}, ${edition.venue.name}, ${edition.venue.city}. Registro da edição, palestrantes e resultados.`,
+    description: `${edition.fullName}: ${edition.date}. Registro da edição, palestrantes e resultados.`,
     path: edition.path,
   });
 
@@ -33,7 +32,6 @@ export function EditionPage({ edition }: { edition: Edition }) {
       {edition.results && <CommunicationResults report={edition.results} year={edition.year} />}
       {has("entrepreneurs") && <EntrepreneurArea />}
       {has("attractions") && <Attractions />}
-      {has("venue") && <Venue />}
       {has("organizers") && <Organizers variant="edition" />}
       <NextEditionCta />
     </>
