@@ -10,6 +10,8 @@ import { Organizers } from "../components/Organizers";
 import { Gallery } from "../components/Gallery";
 import { Social } from "../components/Social";
 import { Faq } from "../components/Faq";
+import { PartnerBand } from "../components/PartnerBand";
+import { Sponsorship } from "../components/Sponsorship";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { EVENT_BRAND, LATEST_EDITION, NEXT_EDITION, ORGANIZER } from "../data/editions";
 
@@ -37,6 +39,9 @@ export function HomePage() {
       <EntrepreneurArea />
       {LATEST_EDITION.results && <ResultsBento report={LATEST_EDITION.results} year={LATEST_EDITION.year} />}
 
+      {/* 3 · Chamada curta para parceiros → #seja-parceiro */}
+      <PartnerBand />
+
       {/* 5 · Sobre o Pacto + realizadores e correalizadores da 1ª edição */}
       <PactoGlobal />
       <Organizers variant="home" />
@@ -50,6 +55,8 @@ export function HomePage() {
       {/* 8 · FAQ */}
       <Faq />
 
+      {/* 9 · Seja parceiro (conversão final) */}
+      <Sponsorship />
     </>
   );
 }
