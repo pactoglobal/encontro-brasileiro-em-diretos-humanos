@@ -4,7 +4,6 @@ import { EditionHero } from "../components/EditionHero";
 import { LastEdition } from "../components/LastEdition";
 import { EntrepreneurArea } from "../components/EntrepreneurArea";
 import { Attractions } from "../components/Attractions";
-import { Dialogues } from "../components/Dialogues";
 import { Venue } from "../components/Venue";
 import { Organizers } from "../components/Organizers";
 import { NextEditionCta } from "../components/NextEditionCta";
@@ -34,7 +33,6 @@ export function EditionPage({ edition }: { edition: Edition }) {
       {edition.results && <CommunicationResults report={edition.results} year={edition.year} />}
       {has("entrepreneurs") && <EntrepreneurArea />}
       {has("attractions") && <Attractions />}
-      {has("dialogues") && <Dialogues />}
       {has("venue") && <Venue />}
       {has("organizers") && <Organizers variant="edition" />}
       <NextEditionCta />

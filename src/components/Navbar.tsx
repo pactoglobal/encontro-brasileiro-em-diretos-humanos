@@ -32,7 +32,6 @@ const EDITION_ITEMS: NavItem[] = [
   { label: "Galeria", to: `${LATEST_EDITION.path}#galeria`, sections: ["galeria"] },
   { label: "Palestrantes", to: `${LATEST_EDITION.path}#atracoes`, sections: ["atracoes"] },
   { label: "Empreendedores", to: `${LATEST_EDITION.path}#empreendedores`, sections: ["empreendedores"] },
-  { label: "Diálogos", to: `${LATEST_EDITION.path}#dialogos`, sections: ["dialogos"] },
   { label: "Local", to: `${LATEST_EDITION.path}#local`, sections: ["local"] },
   { label: "Realização", to: `${LATEST_EDITION.path}#organizadores`, sections: ["organizadores"] },
 ];

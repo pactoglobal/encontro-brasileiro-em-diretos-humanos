@@ -8,7 +8,6 @@ import { Breadcrumb } from "./ui/Breadcrumb";
 const SECTION_LINKS: { id: string; label: string; block: EditionBlock }[] = [
   { id: "atracoes", label: "Palestrantes", block: "attractions" },
   { id: "empreendedores", label: "Empreendedores", block: "entrepreneurs" },
-  { id: "dialogos", label: "Diálogos", block: "dialogues" },
   { id: "local", label: "Local", block: "venue" },
 ];
 

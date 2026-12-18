@@ -4,7 +4,7 @@ import { Link } from "../router";
 import { LATEST_EDITION } from "../data/editions";
 import { SectionHeader } from "./ui/SectionHeader";
 
-import dialogoNacionalImg from "../assets/hero/hero-slide-1.jpg";
+import rodaEncontroImg from "../assets/encontro/2026/roda.webp";
 
 interface Reference {
   Icon: LucideIcon;
@@ -124,19 +124,19 @@ export function Context() {
 
           <figure className="lg:col-span-5 lg:sticky lg:top-28">
             <img
-              src={dialogoNacionalImg}
-              alt="Plateia do Diálogo Nacional de Direitos Humanos e DEI durante a abertura institucional"
+              src={rodaEncontroImg}
+              alt="Roda de conversa no Encontro Brasileiro de Direitos Humanos e Empresas 2026"
               loading="lazy"
               className="w-full aspect-[4/3] object-cover rounded-3xl shadow-xl"
             />
             <figcaption className="mt-3 text-xs text-dhe-text-muted">
-              Diálogo Nacional de DH e DEI — etapa preparatória, não o Encontro.
+              Roda de conversa no Encontro de 2026, na Cinemateca Brasileira.
             </figcaption>
             <Link
-              to={`${LATEST_EDITION.path}#dialogos`}
+              to={`${LATEST_EDITION.path}#galeria`}
               className="mt-4 inline-flex items-center gap-1.5 min-h-11 text-xs font-black uppercase tracking-wider text-dhe-magenta-ink hover:text-dhe-navy"
             >
-              Ver fotos dos Diálogos
+              Ver fotos do Encontro
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </figure>

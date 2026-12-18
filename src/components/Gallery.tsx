@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 import { LATEST_EDITION, type Edition, type GalleryImage } from "../data/editions";
-import { DIALOGUES_GALLERY } from "../data/gallery";
 import { Link } from "../router";
 import { SectionHeader } from "./ui/SectionHeader";
 
@@ -54,8 +53,7 @@ function PhotoGrid({ images, preview = false, captions = false }: { images: Gall
 export function Gallery({ edition }: { edition?: Edition }) {
   const current = edition ?? LATEST_EDITION;
   const photos = current.gallery;
-  const dialogues = !edition && DIALOGUES_GALLERY.length > 0;
-  if (!photos?.length && !dialogues) return null;
+  if (!photos?.length) return null;
   return (
     <section id="galeria" aria-labelledby="galeria-title" className="bg-[#FAF9F6] border-t border-[#D8D4C7]/60 py-20 lg:py-24">
       <div className="dhe-container flex flex-col gap-10">
@@ -69,13 +67,6 @@ export function Gallery({ edition }: { edition?: Edition }) {
                 Ver as {photos.length} fotos do Encontro <ArrowRight size={18} aria-hidden="true" />
               </Link>
             )}
-          </div>
-        )}
-        {dialogues && (
-          <div>
-            <h3 className="text-2xl font-display font-black mb-2">Diálogos Regionais e Nacional</h3>
-            <p className="text-sm text-dhe-text-muted mb-5 max-w-2xl">Etapas preparatórias nas cinco regiões do país e na síntese nacional.</p>
-            <PhotoGrid images={DIALOGUES_GALLERY} captions />
           </div>
         )}
       </div>

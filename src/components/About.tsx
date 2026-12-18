@@ -4,9 +4,9 @@ import { useInView } from "../hooks/useInView";
 import { SectionHeader } from "./ui/SectionHeader";
 import { AUDIENCE_SECTORS } from "../data/editions";
 
-// Fotos dos Diálogos Regionais usadas como textura de fundo (com crédito visível).
-import bgDialogosSudeste from "../assets/dialogos/sudeste/foto-4.jpg";
-import bgDialogosCentroOeste from "../assets/dialogos/centro-oeste/foto-4.jpg";
+// Fotos do Encontro de 2026 usadas como textura de fundo (com crédito visível).
+import bgEncontroRoda from "../assets/encontro/2026/roda.webp";
+import bgEncontroPainel from "../assets/encontro/2026/painel.webp";
 
 
 const containerVariants = {
@@ -67,11 +67,11 @@ export function About() {
           >
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-              style={{ backgroundImage: `url(${bgDialogosSudeste})` }}
+              style={{ backgroundImage: `url(${bgEncontroRoda})` }}
               aria-hidden="true"
             />
             <div className="absolute inset-0 bg-gradient-to-br from-[#0C2540]/92 via-[#0C2540]/80 to-[#0C2540]/65" aria-hidden="true" />
-            <PhotoCredit>Foto: Diálogo Regional Sudeste</PhotoCredit>
+            <PhotoCredit>Foto: Encontro Brasileiro de Direitos Humanos e Empresas 2026</PhotoCredit>
             <div className="relative z-10">
               <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] px-3 py-1 whitespace-nowrap rounded-full bg-white/10 border border-white/15 text-white mb-6">
                 <span className="w-1.5 h-1.5 rounded-full bg-dhe-green" aria-hidden="true" />
@@ -126,11 +126,11 @@ export function About() {
           >
             <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-              style={{ backgroundImage: `url(${bgDialogosCentroOeste})` }}
+              style={{ backgroundImage: `url(${bgEncontroPainel})` }}
               aria-hidden="true"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0C2540]/92 via-[#0C2540]/87 to-[#0C2540]/78" aria-hidden="true" />
-            <PhotoCredit>Foto: Diálogo Regional Centro-Oeste</PhotoCredit>
+            <PhotoCredit>Foto: Encontro Brasileiro de Direitos Humanos e Empresas 2026</PhotoCredit>
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
               <div className="flex-1 max-w-xl">
                 <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-dhe-magenta mb-5 border border-white/15" aria-hidden="true">
