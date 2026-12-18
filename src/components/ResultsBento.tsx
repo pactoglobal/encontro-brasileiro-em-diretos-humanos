@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { CommunicationReport } from "../data/results2026";
 import { CommunicationResults } from "./CommunicationResults";
+import backdrop from "../assets/encontro/2026/debate.webp";
 
 /**
  * Bento de vidro com os números da edição. O CTA abre um diálogo com todos os
@@ -38,12 +39,14 @@ export function ResultsBento({ report, year }: { report: CommunicationReport; ye
     <section id="resultados" aria-labelledby="resultados-title" className="scroll-mt-24 bg-dhe-navy text-white py-16 lg:py-20">
       <div className="dhe-container">
         <div className="dhe-glass-dark relative isolate overflow-hidden rounded-[32px] p-7 sm:p-12 shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
+          <img src={backdrop} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-dhe-navy/95 via-dhe-navy/80 to-dhe-navy/50" />
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-[#84E079]/25 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 left-1/3 -z-10 h-72 w-72 rounded-full bg-dhe-magenta-ink/30 blur-3xl" />
 
           <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="dhe-section-label mb-3">Resultados de {year}</p>
+              <p className="dhe-section-label mb-3" style={{ color: "#84E079" }}>Resultados de {year}</p>
               <h2 id="resultados-title" className="font-display font-black text-3xl sm:text-5xl leading-[1.05] tracking-tight" style={{ color: "#FFFFFF" }}>
                 Conheça nossos números
               </h2>
