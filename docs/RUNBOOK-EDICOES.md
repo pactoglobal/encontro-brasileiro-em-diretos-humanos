@@ -23,12 +23,11 @@ Padrão oficial de seções para os sites de evento, definido pela comunicação
 | 1 | O que é o evento e o que ele entrega | `Hero`, `About`, `Deliverables` | `#hero`, `#sobre`, `#o-que-entrega` | H1 = marca do evento (não a edição). Selo e CTA leem a fase de `NEXT_EDITION`. |
 | 2 | Sobre a última edição | `LastEdition`, `SpeakersShowcase` (inclui a faixa do acervo `EditionsTimeline`) | `#primeira-edicao`, `#quem-passou` | Tema, data, local, setores, números (derivados ou ocultos), vídeo memória (oculto se null), palestrantes e link para `/edicoes`. |
 | 3 | Chamada para ser parceiro | `PartnerBand` | — | Faixa curta com âncora para `#seja-parceiro`. |
-| 4 | Contexto | `Context` | `#contexto` | Princípios Orientadores da ONU, OCDE/CER, OIT, ACNUDH e a jornada dos Diálogos (resumo). |
-| 5 | Sobre o Pacto | `PactoGlobal`, `Organizers variant="home"` | `#pacto-global`, `#realizacao` | Pacto Global – Rede Brasil + realizadores, co-realizadores e patrocinadores da edição anterior. |
-| 6 | Galeria | `Gallery` | `#galeria` | Fotos do Encontro atrás de `EDITIONS[n].gallery` (null = oculto). Fotos dos Diálogos em bloco separado e rotulado. |
-| 7 | Redes sociais | `Social` | `#redes` | Oculta enquanto `SOCIAL_LINKS` (`src/data/social.ts`) estiver vazio. |
-| 8 | FAQ | `Faq` | `#faq` | Dados em `src/data/faq.ts`. |
-| 9 | Seja parceiro | `Sponsorship` | `#seja-parceiro` | Por que apoiar + contato de parcerias (mailto) + "Quero ser avisado(a)" como ação secundária. Sem backend. |
+| 4 | Sobre o Pacto | `PactoGlobal`, `Organizers variant="home"` | `#pacto-global`, `#realizacao` | Pacto Global – Rede Brasil + realizadores, co-realizadores e patrocinadores da edição anterior. |
+| 5 | Galeria | `Gallery` | `#galeria` | Fotos do Encontro atrás de `EDITIONS[n].gallery` (null = oculto). Fotos dos Diálogos em bloco separado e rotulado. |
+| 6 | Redes sociais | `Social` | `#redes` | Oculta enquanto `SOCIAL_LINKS` (`src/data/social.ts`) estiver vazio. |
+| 7 | FAQ | `Faq` | `#faq` | Dados em `src/data/faq.ts`. |
+| 8 | Seja parceiro | `Sponsorship` | `#seja-parceiro` | Por que apoiar + contato de parcerias (mailto) + "Quero ser avisado(a)" como ação secundária. Sem backend. |
 | — | Rodapé | `Footer` | — | |
 
 A composição está em `src/pages/HomePage.tsx`; os itens do menu, em `src/components/Navbar.tsx` (`HOME_ITEMS`). Ao adicionar ou remover um bloco, atualize os dois e esta tabela.
@@ -95,7 +94,7 @@ Exemplo para 2027:
 4. **Rota**: adicionar `"/2027"` em `ROUTES` (`src/router.tsx`) e o caso em `CurrentPage` (`src/App.tsx`).
 5. **Menu**: `EDITION_ITEMS` na Navbar usa `LATEST_EDITION`; revise se os itens fazem sentido para a nova edição.
 6. **SEO**: novo `Event` no JSON-LD de `index.html` (com `superEvent` apontando para a `EventSeries` e incluído em `subEvent`), nova `<url>` em `public/sitemap.xml`, atualização de `llms.txt` e `llms-full.txt`.
-7. A home passa a mostrar a nova edição no recap automaticamente (`LATEST_EDITION = EDITIONS[0]`). Revise rótulos fixos com "1ª edição" na Navbar (`HOME_ITEMS`), em `Organizers` (`COPY.home`) e em `Context`.
+7. A home passa a mostrar a nova edição no recap automaticamente (`LATEST_EDITION = EDITIONS[0]`). Revise rótulos fixos com "1ª edição" na Navbar (`HOME_ITEMS`), em `Organizers` (`COPY.home`).
 
 ---
 
